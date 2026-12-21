@@ -2,7 +2,7 @@
 // La línea VERSION la cambia el despliegue en cada actualización.
 const VERSION = '__BUILD__';
 const CACHE = 'chess-turia-' + VERSION;
-const FILES = ['./', 'index.html', 'ejercicios.js', 'firebase-config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'ejercicios.js', 'firebase-config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/escudo.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

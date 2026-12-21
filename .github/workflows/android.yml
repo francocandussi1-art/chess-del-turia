@@ -30,7 +30,7 @@ jobs:
           REPO="${GITHUB_REPOSITORY#*/}"
           node set-url.js "https://$OWNER.github.io/$REPO/"
           npx cap add android
-          npx @capacitor/assets generate --android --iconBackgroundColor '#111111' --splashBackgroundColor '#111111' || echo "Iconos por defecto"
+          npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff' --splashBackgroundColor '#ffffff' || echo "Iconos por defecto"
           npx cap sync android
       - name: Compilar
         working-directory: android-app/android
