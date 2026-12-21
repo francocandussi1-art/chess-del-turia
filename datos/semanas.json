@@ -1,0 +1,14 @@
+{
+ "semanas": [
+  {
+   "inicio": "2026-12-21",
+   "titulo": "Primer entrenamiento",
+   "objetivo": "Arrancar con ritmo: activación, juego rápido a dos toques y ejercicios dinámicos de pase, transición y finalización.",
+   "partido": {"rival": "", "fecha": "", "formacion": "4-3-3"},
+   "sesiones": [
+    {"fecha": "2026-12-22", "hora": "20:00", "lugar": "", "dia": "Martes 22", "foco": "Ritmo y juego a dos toques", "n": null,
+     "ej": ["vueltas3", "reducido2t", "y-pase", "oleadas32", "transicion-4c4", "1c1-portero"]}
+   ]
+  }
+ ]
+}

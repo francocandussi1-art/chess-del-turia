@@ -248,5 +248,17 @@ window.EJERCICIOS=[
  pasos:['Un equipo juega con un jugador más.','Cada 4 minutos el jugador extra cambia de equipo.','El que juega con uno menos suma doble si marca.'],
  claves:['En superioridad: abrir el campo y tocar rápido','En inferioridad: juntarse y cerrar dentro','Contraataque al robar'],
  var:'Si sobra un jugador, hace de comodín para el que ataca.',
- d:[['L',4,2,4,62],['L',96,2,96,62],['L',50,2,50,62],['G',4,32,'l'],['G',96,32,'r'],['p',8,32,'P'],['p',92,32,'P'],['p',28,16,'A'],['p',26,48,'A'],['p',40,32,'A'],['p',58,20,'A'],['p',60,46,'A'],['p',70,32,'A'],['p',64,26,'B'],['p',64,40,'B'],['p',78,20,'B'],['p',78,46,'B'],['b',43,33],['T',50,62,'6 contra 5']]}
+ d:[['L',4,2,4,62],['L',96,2,96,62],['L',50,2,50,62],['G',4,32,'l'],['G',96,32,'r'],['p',8,32,'P'],['p',92,32,'P'],['p',28,16,'A'],['p',26,48,'A'],['p',40,32,'A'],['p',58,20,'A'],['p',60,46,'A'],['p',70,32,'A'],['p',64,26,'B'],['p',64,40,'B'],['p',78,20,'B'],['p',78,46,'B'],['b',43,33],['T',50,62,'6 contra 5']]},
+{id:'vueltas3',cat:'Calentamiento',n:'3 vueltas a la cancha con movilidad',min:10,jmin:1,jmax:30,j:'Todo el grupo',area:'Perímetro del campo',
+ obj:'Subir pulsaciones y temperatura antes de trabajar con balón.',
+ pasos:['Vuelta 1: trote suave, todos juntos.','Vuelta 2: en las rectas, skipping, talones al glúteo y laterales; en las curvas, trote.','Vuelta 3: en las rectas, rodillas arriba y 2 aceleraciones de 10 m; en las curvas, trote.','Al terminar, 2 minutos de movilidad: aperturas de cadera, zancadas y balanceos de pierna.'],
+ claves:['Ritmo cómodo: se puede hablar mientras se corre','Grupo junto, sin carreras entre compañeros','Los que llegan tarde hacen la movilidad antes de entrar'],
+ var:'Si hace frío, añadir una cuarta vuelta suave.',
+ d:[['R',6,6,88,52],['p',20,6,'A'],['p',26,6,'A'],['p',32,6,'A'],['p',94,30,'A'],['p',60,58,'A'],['a',36,6,80,6,'run'],['a',94,12,94,48,'run'],['a',80,58,20,58,'run'],['a',6,48,6,14,'run'],['T',50,32,'x3']]},
+{id:'reducido2t',cat:'Juego real',n:'Reducido a dos toques',min:20,jmin:8,jmax:22,j:'De 4c4 a 8c8',area:'40×30 m (más grande si sois muchos)',
+ obj:'Mover el balón rápido, pensar antes de recibir y ofrecer apoyos constantes.',
+ pasos:['Dos equipos en un espacio reducido con dos porterías pequeñas o con porteros.','Máximo dos toques por jugador: controlar y pasar o tirar.','Si alguien da un tercer toque, saque para el rival.','4 tandas de 4 minutos con 1 minuto de descanso para corregir.'],
+ claves:['Mirar antes de recibir para saber a quién pasar','Primer control orientado hacia donde se va a jugar','Moverse siempre para dar línea de pase al compañero'],
+ var:'Última tanda: gol a un toque vale doble.',
+ d:[['R',10,8,80,48],['G',10,32,'l'],['G',90,32,'r'],['p',14,32,'P'],['p',86,32,'P'],['p',28,18,'A'],['p',28,46,'A'],['p',42,32,'A'],['p',56,20,'A'],['p',58,44,'B'],['p',44,46,'B'],['p',70,32,'B'],['p',62,14,'B'],['b',44,33],['a',44,32,56,21,'pase'],['a',28,46,40,40,'run'],['T',50,60,'máx. 2 toques']]}
 ];

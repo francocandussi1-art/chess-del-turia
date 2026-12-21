@@ -1,9 +1,9 @@
-name: Cargar calendario de partidos
+name: Cargar partidos y entrenamientos
 
 on:
   push:
     branches: [main]
-    paths: [datos/partidos.json, scripts/cargar-partidos.js, .github/workflows/partidos.yml]
+    paths: [datos/**, scripts/**, .github/workflows/partidos.yml]
   workflow_dispatch:
 
 jobs:
@@ -16,11 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Cargar partidos
+      - name: Cargar partidos y semanas
         if: env.SA != ''
         run: |
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
           npm install --no-save --silent firebase-admin@12
           node scripts/cargar-partidos.js
+          node scripts/cargar-semanas.js
           rm -f "$RUNNER_TEMP/sa.json"
