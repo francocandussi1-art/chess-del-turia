@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chess del Turia</title>
+<title>Ches del Turia</title>
 <meta name="theme-color" content="#111111">
-<meta name="description" content="Plan de entrenamiento, ejercicios y tácticas del Chess del Turia.">
+<meta name="description" content="Plan de entrenamiento, ejercicios y tácticas del Ches del Turia.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Chess Turia">
+<meta name="apple-mobile-web-app-title" content="Ches Turia">
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -191,7 +191,7 @@ body:not(.admin) .ad{display:none!important}
 <section id="login" hidden>
  <div class="box">
   <img src="icons/escudo.png" width="104" height="130" alt="Escudo del club" class="crest">
-  <h1>Chess del Turia</h1>
+  <h1>Ches del Turia</h1>
   <p id="loginMsg">Escribe el código del equipo para entrar. Te lo da el entrenador.</p>
   <form id="loginForm"><label for="code" style="text-align:left;color:#c9ccc8">Código del equipo</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TURIA26" required>
   <button class="btn" type="submit" id="loginBtn">Entrar</button></form>
@@ -201,7 +201,7 @@ body:not(.admin) .ad{display:none!important}
 <header>
  <div class="brand">
   <img src="icons/escudo.png" width="40" height="50" alt="" class="crest">
-  <div><h1>Chess del Turia</h1><p>Entrenamientos · Fútbol 11</p></div>
+  <div><h1>Ches del Turia</h1><p>Entrenamientos · Fútbol 11</p></div>
   <button class="hbtn co" id="shareBtn">Invitar</button>
   <button class="hbtn" id="instBtn">Instalar</button>
  </div>
@@ -293,7 +293,7 @@ body:not(.admin) .ad{display:none!important}
  <h2>Instalar en el móvil</h2>
  <p style="margin:0 0 6px">Instálala y se abre como cualquier app, con su icono.</p>
  <button class="btn" id="nativeInst" hidden style="width:100%;margin:6px 0">Instalar ahora</button>
- <div class="ist" id="istIos"><h3>iPhone o iPad (Safari)</h3><ol><li>Toca el botón <b>Compartir</b>: el cuadrado con la flecha hacia arriba, abajo en la pantalla.</li><li>Baja y toca <b>Añadir a pantalla de inicio</b>.</li><li>Ponle de nombre <b>Chess del Turia</b> y toca <b>Añadir</b>.</li></ol></div>
+ <div class="ist" id="istIos"><h3>iPhone o iPad (Safari)</h3><ol><li>Toca el botón <b>Compartir</b>: el cuadrado con la flecha hacia arriba, abajo en la pantalla.</li><li>Baja y toca <b>Añadir a pantalla de inicio</b>.</li><li>Ponle de nombre <b>Ches del Turia</b> y toca <b>Añadir</b>.</li></ol></div>
  <div class="ist" id="istAnd"><h3>Android</h3><p style="margin:0 0 6px"><b>Opción 1:</b> descarga la app (archivo APK) y ábrelo. Si el móvil lo pide, permite «instalar apps de esta fuente».</p><a class="btn" id="apkLink" href="#" style="display:inline-flex;align-items:center;text-decoration:none;margin-bottom:8px">Descargar APK</a><p style="margin:6px 0 4px"><b>Opción 2:</b> desde Chrome:</p><ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Toca <b>Añadir a pantalla de inicio</b> (o <b>Instalar app</b>).</li><li>Confirma con <b>Añadir</b>.</li></ol></div>
  <div class="ist"><h3>Enlace de la app</h3><p style="margin:0;overflow-wrap:anywhere" id="appUrl"></p></div>
  <p class="mut" id="roleTxt" style="margin:14px 0 0"></p>
@@ -536,8 +536,8 @@ const sesMin=s=>(s.ej||[]).reduce((a,id)=>a+(byId(id)?.min||0),0);
 const at=(f,h)=>{const t=pd(f);if(!t||!/^\d\d:\d\d$/.test(h||''))return null;const [hh,mm]=h.split(':').map(Number);t.setHours(hh,mm,0,0);return t};
 function rel(t){const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),d1=new Date(t.getFullYear(),t.getMonth(),t.getDate()),n=Math.round((d1-d0)/864e5);
  if(n===0){const h=Math.round((t-now)/36e5);return h>=1?['en '+h+' h','hoy']:['ya','hoy']}return n===1?['mañana','']:['en '+n,'días']}
-function events(){const ev=[];for(const w of st.weeks)(w.sesiones||[]).forEach((s,si)=>{const t=at(s.fecha,s.hora);if(t)ev.push({k:'s',key:aid(w.id,si),w:w.id,si,t,dur:Math.max(60,sesMin(s)||90),title:'Entrenamiento Chess del Turia',lugar:s.lugar||'',desc:(s.foco||'Entrenamiento')+(s.ej?.length?' · '+s.ej.map(id=>byId(id)?.n).filter(Boolean).join(', '):''),alarms:[120]})});
- for(const m of st.matches){const t=at(m.fecha,m.hora);if(t)ev.push({k:'m',key:'p_'+m.id,id:m.id,t,dur:105,title:(m.local==='0'?m.rival+' - Chess del Turia':'Chess del Turia - '+m.rival)+' ('+(m.tipo||'Partido')+')',lugar:m.lugar||'',desc:(m.cita?'Llegada a las '+m.cita+'. ':'')+(m.nota||''),alarms:[1440,180]})}
+function events(){const ev=[];for(const w of st.weeks)(w.sesiones||[]).forEach((s,si)=>{const t=at(s.fecha,s.hora);if(t)ev.push({k:'s',key:aid(w.id,si),w:w.id,si,t,dur:Math.max(60,sesMin(s)||90),title:'Entrenamiento Ches del Turia',lugar:s.lugar||'',desc:(s.foco||'Entrenamiento')+(s.ej?.length?' · '+s.ej.map(id=>byId(id)?.n).filter(Boolean).join(', '):''),alarms:[120]})});
+ for(const m of st.matches){const t=at(m.fecha,m.hora);if(t)ev.push({k:'m',key:'p_'+m.id,id:m.id,t,dur:105,title:(m.local==='0'?m.rival+' - Ches del Turia':'Ches del Turia - '+m.rival)+' ('+(m.tipo||'Partido')+')',lugar:m.lugar||'',desc:(m.cita?'Llegada a las '+m.cita+'. ':'')+(m.nota||''),alarms:[1440,180]})}
  return ev.sort((a,b)=>a.t-b.t)}
 function nextCard(){const now=Date.now()-60*60e3;const e=events().find(x=>x.t>now&&st.mine?.ses?.[x.key]!=='no');if(!e)return '';const [a,b]=rel(e.t);
  return `<div class="next"><div class="when">${esc(a)}<small>${esc(b)}</small></div><p><b>${e.k==='m'?esc(e.title.replace(/ \(.*\)$/,'')):'Entrenamiento'}</b>${esc(fmtLong(iso(e.t)))} · ${String(e.t.getHours()).padStart(2,'0')}:${String(e.t.getMinutes()).padStart(2,'0')}${e.lugar?' · '+esc(e.lugar):''}</p><button class="btn" data-calkey="${esc(e.key)}">Calendario</button></div>`}
@@ -546,7 +546,7 @@ const nextMatch=w=>{const a=w.inicio,b=addDays(w.inicio,7);return st.matches.fil
 /* ---------- Calendario (.ics y Google) ---------- */
 const z=t=>t.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const icsEsc=v=>String(v||'').replace(/\\/g,'\\\\').replace(/[,;]/g,c=>'\\'+c).replace(/\n/g,'\\n');
-function icsOf(list){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chess del Turia//App//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Chess del Turia'];
+function icsOf(list){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ches del Turia//App//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Ches del Turia'];
  for(const e of list){L.push('BEGIN:VEVENT','UID:'+e.key+'@chessdelturia','DTSTAMP:'+z(new Date()),'DTSTART:'+z(e.t),'DTEND:'+z(new Date(+e.t+e.dur*6e4)),'SUMMARY:'+icsEsc(e.title));if(e.lugar)L.push('LOCATION:'+icsEsc(e.lugar));if(e.desc)L.push('DESCRIPTION:'+icsEsc(e.desc));
   for(const a of e.alarms)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.title),'TRIGGER:-PT'+a+'M','END:VALARM');L.push('END:VEVENT')}
  L.push('END:VCALENDAR');return L.join('\r\n')}
@@ -562,7 +562,7 @@ function calAll(kind){const now=Date.now();const l=events().filter(e=>e.t>now&&(
 /* ---------- Partidos ---------- */
 let meId=null,cvCur=null;
 function matchCard(m){const t=at(m.fecha,m.hora),past=t&&+t+2*36e5<Date.now(),key='p_'+m.id,g=goers(key),mine=st.mine?.ses?.[key];const linked=!!pName(st.mine?.jugador);
- const us='Chess del Turia',them=m.rival||'Rival',home=m.local!=='0',res=m.nos!==''&&m.nos!=null&&m.ellos!==''&&m.ellos!=null;
+ const us='Ches del Turia',them=m.rival||'Rival',home=m.local!=='0',res=m.nos!==''&&m.nos!=null&&m.ellos!==''&&m.ellos!=null;
  const conv=(m.convocados||[]).map(pName).filter(Boolean),c=counts(key),meIn=(m.convocados||[]).includes(st.mine?.jugador);
  return `<div class="mcard"><div class="mtop${past?' past':''}"><span class="tag">${esc(m.tipo||'Partido')} · ${home?'En casa':'Fuera'}</span>
  <div class="vs"><b>${esc(home?us:them)}</b><span class="score">${res?esc((home?m.nos:m.ellos)+' – '+(home?m.ellos:m.nos)):'vs'}</span><b>${esc(home?them:us)}</b></div>
@@ -591,7 +591,7 @@ function renderConv(){const {m,sel}=cvCur,g=goers('p_'+m.id),si=new Set(g.si.map
  $('cvInfo').textContent=`${sel.size} convocados · ${si.size} disponibles · ${no.size} no pueden`;
  $('cvList').innerHTML=sq().map(p=>`<div class="pick"><span class="dor" style="font-family:Anton,Impact,sans-serif;font-size:20px;text-align:center">${esc(p.dorsal||'')}</span><span class="nm"><b>${esc(p.nombre)}</b><span class="pst">${esc(p.pos||'')}</span></span><span class="av ${si.has(p.id)?'si':no.has(p.id)?'no':'na'}">${si.has(p.id)?'Puede':no.has(p.id)?'No puede':'Sin responder'}</span><button class="tg" data-cvp="${esc(p.id)}" aria-pressed="${sel.has(p.id)}">${sel.has(p.id)?'Sí':'–'}</button></div>`).join('')||'<p class="mut">Añade jugadores en Plantilla.</p>'}
 async function saveConv(){const {m,sel}=cvCur;const {id,...d}=m;const n=sel.size;if(await save('partidos/'+id,{...d,convocados:[...sel],actualizado:Date.now(),cambio:`Convocatoria ${m.local==='0'?'en '+m.rival:'vs '+m.rival}: ${n} convocados`})){$('conv').close();toast('Convocatoria guardada')}}
-async function shareConv(){const {m,sel}=cvCur;const l=sq().filter(p=>sel.has(p.id));const txt=`Convocatoria Chess del Turia\n${m.local==='0'?m.rival+' - Chess del Turia':'Chess del Turia - '+m.rival} (${m.tipo||'Partido'})\n${fmtLong(m.fecha)} · ${m.hora||''}${m.cita?' · llegada '+m.cita:''}\n${m.lugar||''}\n\n${l.map(p=>(p.dorsal?p.dorsal+'. ':'· ')+p.nombre).join('\n')}`;
+async function shareConv(){const {m,sel}=cvCur;const l=sq().filter(p=>sel.has(p.id));const txt=`Convocatoria Ches del Turia\n${m.local==='0'?m.rival+' - Ches del Turia':'Ches del Turia - '+m.rival} (${m.tipo||'Partido'})\n${fmtLong(m.fecha)} · ${m.hora||''}${m.cita?' · llegada '+m.cita:''}\n${m.lugar||''}\n\n${l.map(p=>(p.dorsal?p.dorsal+'. ':'· ')+p.nombre).join('\n')}`;
  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);toast('Lista copiada: pégala en el grupo')}catch{toast('No se pudo copiar')}}
 
 /* ---------- Inscripciones de jugadores ---------- */
@@ -847,8 +847,8 @@ $('appUrl').textContent=BASE;$('apkLink').href=APK||'#';if(!APK)$('apkLink').hid
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('nativeInst').hidden=false});
 $('nativeInst').onclick=async()=>{if(!bip)return;bip.prompt();await bip.userChoice.catch(()=>{});bip=null;$('nativeInst').hidden=true};
 $('logout').onclick=async()=>{try{await firebase.firestore().doc('members/'+st.me).delete()}catch{}try{await firebase.auth().signOut()}catch{}location.reload()};
-$('shareBtn').onclick=async()=>{const txt=`App de entrenamientos del Chess del Turia.\nAndroid (descarga): ${APK||BASE}\niPhone: abre ${BASE} en Safari y toca Compartir → Añadir a pantalla de inicio.\nEl código del equipo te lo paso por aquí.`;
- try{if(navigator.share){await navigator.share({title:'Chess del Turia',text:txt});return}}catch(e){if(e?.name==='AbortError')return}
+$('shareBtn').onclick=async()=>{const txt=`App de entrenamientos del Ches del Turia.\nAndroid (descarga): ${APK||BASE}\niPhone: abre ${BASE} en Safari y toca Compartir → Añadir a pantalla de inicio.\nEl código del equipo te lo paso por aquí.`;
+ try{if(navigator.share){await navigator.share({title:'Ches del Turia',text:txt});return}}catch(e){if(e?.name==='AbortError')return}
  try{await navigator.clipboard.writeText(txt);toast('Invitación copiada: pégala en el grupo')}catch{toast(BASE)}};
 let swReg=null;
 function showUpdate(){newsKind='sw';$('newsTxt').innerHTML='<b>Nueva versión</b>Hay una actualización de la app.';$('newsGo').textContent='Actualizar';$('news').hidden=false}

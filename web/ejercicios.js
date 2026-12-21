@@ -1,4 +1,4 @@
-/* Biblioteca de ejercicios de Chess del Turia.
+/* Biblioteca de ejercicios de Ches del Turia.
    jmin/jmax: jugadores para los que sirve (en grupos si hace falta).
    Diagrama en 100x64: p=jugador [x,y,A nosotros|B rival|N comodín|P portero,etiqueta], c=cono, b=balón,
    a=flecha [x1,y1,x2,y2,pase|run|drib], R=zona, L=línea, G=portería [x,y,l|r], T=texto. */

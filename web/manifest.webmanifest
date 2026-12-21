@@ -1,7 +1,7 @@
 {
-  "name": "Chess del Turia",
-  "short_name": "Chess Turia",
-  "description": "Plan de entrenamiento, ejercicios y tácticas del Chess del Turia.",
+  "name": "Ches del Turia",
+  "short_name": "Ches Turia",
+  "description": "Plan de entrenamiento, ejercicios y tácticas del Ches del Turia.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

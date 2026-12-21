@@ -1,5 +1,5 @@
 rules_version = '2';
-// Reglas de seguridad de la base de datos del Chess del Turia.
+// Reglas de seguridad de la base de datos del Ches del Turia.
 // Los códigos de acceso se guardan en el documento config/codes (campos "team", "coach" y "admin"),
 // que nadie puede leer desde la app.
 service cloud.firestore {

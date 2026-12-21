@@ -1,6 +1,6 @@
-# Chess del Turia — app de entrenamientos
+# Ches del Turia — app de entrenamientos
 
-App para el equipo de fútbol 11 Chess del Turia:
+App para el equipo de fútbol 11 Ches del Turia:
 
 - Plan semanal de entrenamientos.
 - 41 ejercicios con diagramas.

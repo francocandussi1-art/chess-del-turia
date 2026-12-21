@@ -2,7 +2,7 @@
   "name": "chess-del-turia-android",
   "private": true,
   "version": "1.0.0",
-  "description": "Envoltorio Android (Capacitor) de la app web del Chess del Turia",
+  "description": "Envoltorio Android (Capacitor) de la app web del Ches del Turia",
   "devDependencies": {
     "@capacitor/android": "6.2.4",
     "@capacitor/cli": "6.2.4",

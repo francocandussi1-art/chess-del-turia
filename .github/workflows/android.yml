@@ -46,7 +46,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Chess del Turia (Android)
+          name: Ches del Turia (Android)
           body: Descarga ChessDelTuria.apk en el móvil Android y ábrelo para instalar.
           files: ChessDelTuria.apk
           make_latest: true
