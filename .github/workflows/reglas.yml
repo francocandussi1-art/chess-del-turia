@@ -1,0 +1,29 @@
+name: Publicar reglas de Firebase
+
+on:
+  push:
+    branches: [main]
+    paths: [firestore.rules, firebase.json, .github/workflows/reglas.yml]
+  workflow_dispatch:
+
+jobs:
+  reglas:
+    runs-on: ubuntu-latest
+    env:
+      SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Falta la llave
+        if: env.SA == ''
+        run: echo "::warning::Falta el secreto FIREBASE_SERVICE_ACCOUNT. Las reglas no se han publicado."
+      - uses: actions/setup-node@v4
+        if: env.SA != ''
+        with:
+          node-version: 22
+      - name: Publicar reglas
+        if: env.SA != ''
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx -y firebase-tools@13 deploy --only firestore:rules --project ches-del-turia --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"
