@@ -29,7 +29,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;ma
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:6;background:#111;color:#fff;padding:14px max(16px,env(safe-area-inset-left)) 16px;padding-top:max(14px,env(safe-area-inset-top));overflow:hidden}
+header{position:sticky;top:0;z-index:6;background:#111;color:#fff;padding:14px max(16px,env(safe-area-inset-left)) 16px;padding-top:max(14px,calc(env(safe-area-inset-top) + 6px));overflow:hidden}
 header::after{content:"";position:absolute;right:-10px;top:0;bottom:0;width:150px;opacity:.16;
 background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/28px 28px;mask:linear-gradient(90deg,transparent,#000)}
 .brand{display:flex;align-items:center;gap:12px;max-width:1000px;margin:auto;position:relative;z-index:1}
@@ -45,7 +45,7 @@ background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/28px 28px;
 #login .btn{width:100%;margin-top:12px;font-size:17px}
 #login .err{color:#ff8a5c;min-height:1.5em;margin-top:10px;font-weight:600}
 #login::before{content:"";position:absolute;inset:0;opacity:.07;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/36px 36px;pointer-events:none}
-@media(max-width:480px){header{padding-block:10px}.brand svg{width:36px;height:36px}.brand h1{font-size:24px}.brand p{font-size:12px}.h2row h2{font-size:30px}main{padding-inline:12px}}
+@media(max-width:480px){header{padding-bottom:10px;padding-top:max(10px,calc(env(safe-area-inset-top) + 6px))}.brand{gap:10px}.brand .crest{width:34px;height:auto}.brand h1{font-size:24px;line-height:1.05}.brand p{font-size:12px;margin:2px 0 0}.hbtn{min-height:38px;padding:6px 10px;font-size:13px}.h2row h2{font-size:30px}main{padding-inline:16px}}
 @media(max-width:360px){.brand p{display:none}.hbtn{padding:6px 8px}}
 .brand p{margin:0;color:#c9ccc8;font-size:14px}
 main{max-width:1000px;margin:auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
@@ -93,7 +93,7 @@ background-image:repeating-linear-gradient(90deg,transparent 0 40px,rgba(0,0,0,.
 .empty h3{font-size:28px;margin-bottom:6px}
 dialog{border:0;padding:0;width:min(720px,100%);max-height:94vh;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);margin:auto auto 0}
 @media(min-width:760px){dialog{border-radius:18px;margin:auto}}
-@media(max-width:759px){dialog{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;margin:0}.dlg{padding-bottom:calc(32px + env(safe-area-inset-bottom))}.close{top:max(8px,env(safe-area-inset-top))}}
+@media(max-width:759px){dialog{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;margin:0}.dlg{padding-top:max(20px,calc(env(safe-area-inset-top) + 12px));padding-bottom:calc(32px + env(safe-area-inset-bottom))}.close{top:max(8px,calc(env(safe-area-inset-top) + 4px))!important}.close{top:max(8px,env(safe-area-inset-top))}}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .dlg{padding:16px 18px 24px}
 .dlg h2{font-size:32px;margin:4px 0 6px}
