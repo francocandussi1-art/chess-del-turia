@@ -1,11 +1,196 @@
 {
-  "competicion": "ACUDE · Copa Delegación Sábados G-2 (temporada 26/27)",
-  "partidos": [
-    {"id": "acude-copa-j1", "jornada": 1, "fecha": "2026-11-28", "hora": "15:00", "rival": "La Vieja Escuela F.C.", "local": "1", "lugar": "Polideportivo Municipal de Benetússer"},
-    {"id": "acude-copa-j2", "jornada": 2, "fecha": "2027-01-23", "hora": "17:00", "rival": "Bosteros en Valencia", "local": "0", "lugar": "La Coma, Paterna"},
-    {"id": "acude-copa-j3", "jornada": 3, "fecha": "2027-02-13", "hora": "15:00", "rival": "Imposibles del Levante", "local": "0", "lugar": "La Malvarrosa, Valencia"},
-    {"id": "acude-copa-j4", "jornada": 4, "fecha": "2027-03-06", "hora": "15:00", "rival": "Bosteros en Valencia", "local": "1", "lugar": "Polideportivo Municipal de Benetússer"},
-    {"id": "acude-copa-j5", "jornada": 5, "fecha": "2027-04-03", "hora": "15:00", "rival": "La Vieja Escuela F.C.", "local": "0", "lugar": "La Coma, Paterna"},
-    {"id": "acude-copa-j6", "jornada": 6, "fecha": "2027-05-08", "hora": "15:00", "rival": "Imposibles del Levante", "local": "1", "lugar": "Polideportivo Municipal de Benetússer"}
-  ]
+ "competiciones": [
+  {
+   "nombre": "ACUDE · Copa Delegación Sábados G-2 (temporada 26/27)",
+   "tipo": "Copa",
+   "partidos": [
+    {
+     "id": "acude-copa-j1",
+     "jornada": 1,
+     "fecha": "2026-11-28",
+     "hora": "15:00",
+     "rival": "La Vieja Escuela F.C.",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-copa-j2",
+     "jornada": 2,
+     "fecha": "2027-01-23",
+     "hora": "17:00",
+     "rival": "Bosteros en Valencia",
+     "local": "0",
+     "lugar": "La Coma, Paterna"
+    },
+    {
+     "id": "acude-copa-j3",
+     "jornada": 3,
+     "fecha": "2027-02-13",
+     "hora": "15:00",
+     "rival": "Imposibles del Levante",
+     "local": "0",
+     "lugar": "La Malvarrosa, Valencia"
+    },
+    {
+     "id": "acude-copa-j4",
+     "jornada": 4,
+     "fecha": "2027-03-06",
+     "hora": "15:00",
+     "rival": "Bosteros en Valencia",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-copa-j5",
+     "jornada": 5,
+     "fecha": "2027-04-03",
+     "hora": "15:00",
+     "rival": "La Vieja Escuela F.C.",
+     "local": "0",
+     "lugar": "La Coma, Paterna"
+    },
+    {
+     "id": "acude-copa-j6",
+     "jornada": 6,
+     "fecha": "2027-05-08",
+     "hora": "15:00",
+     "rival": "Imposibles del Levante",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    }
+   ]
+  },
+  {
+   "nombre": "ACUDE · Liga Sábados Plata (temporada 26/27)",
+   "tipo": "Liga",
+   "partidos": [
+    {
+     "id": "acude-liga-j1",
+     "jornada": 1,
+     "fecha": "2026-11-14",
+     "hora": "",
+     "rival": "U.D. Valvanera",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-liga-j2",
+     "jornada": 2,
+     "fecha": "2026-11-21",
+     "hora": "",
+     "rival": "Sporting Benimaclet C.F.",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j3",
+     "jornada": 3,
+     "fecha": "2026-12-12",
+     "hora": "",
+     "rival": "Falla Valle de Laguar",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j4",
+     "jornada": 4,
+     "fecha": "2026-12-19",
+     "hora": "",
+     "rival": "G.E. Vilamarxant",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-liga-j5",
+     "jornada": 5,
+     "fecha": "2027-01-09",
+     "hora": "",
+     "rival": "Paterna City C.F.",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j6",
+     "jornada": 6,
+     "fecha": "2027-01-16",
+     "hora": "",
+     "rival": "L.G. Torrent-Ramar F.C.",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-liga-j7",
+     "jornada": 7,
+     "fecha": "2027-01-30",
+     "hora": "",
+     "rival": "A.R. Quart",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j8",
+     "jornada": 8,
+     "fecha": "2027-02-06",
+     "hora": "",
+     "rival": "U.D. Valvanera",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j9",
+     "jornada": 9,
+     "fecha": "2027-02-20",
+     "hora": "",
+     "rival": "Sporting Benimaclet C.F.",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-liga-j10",
+     "jornada": 10,
+     "fecha": "2027-02-27",
+     "hora": "",
+     "rival": "Falla Valle de Laguar",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-liga-j11",
+     "jornada": 11,
+     "fecha": "2027-03-13",
+     "hora": "",
+     "rival": "G.E. Vilamarxant",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j12",
+     "jornada": 12,
+     "fecha": "2027-04-10",
+     "hora": "",
+     "rival": "Paterna City C.F.",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    },
+    {
+     "id": "acude-liga-j13",
+     "jornada": 13,
+     "fecha": "2027-04-17",
+     "hora": "",
+     "rival": "L.G. Torrent-Ramar F.C.",
+     "local": "0",
+     "lugar": ""
+    },
+    {
+     "id": "acude-liga-j14",
+     "jornada": 14,
+     "fecha": "2027-04-24",
+     "hora": "",
+     "rival": "A.R. Quart",
+     "local": "1",
+     "lugar": "Polideportivo Municipal de Benetússer"
+    }
+   ]
+  }
+ ]
 }

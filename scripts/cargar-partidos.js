@@ -1,22 +1,31 @@
 // Carga datos/partidos.json en la colección "partidos" de Firestore.
-// Solo rellena los datos del calendario: no toca convocatorias, resultados ni notas que ya existan.
+// Nunca pisa lo que se haya cambiado desde la app: solo rellena campos vacíos
+// o campos que siguen con el valor que puso el calendario anterior.
 const admin = require('firebase-admin');
 const fs = require('fs');
 admin.initializeApp({ credential: admin.credential.applicationDefault(), projectId: 'ches-del-turia' });
 const db = admin.firestore();
+const KEYS = ['rival', 'tipo', 'fecha', 'hora', 'local', 'lugar'];
 (async () => {
-  const { competicion, partidos } = JSON.parse(fs.readFileSync('datos/partidos.json', 'utf8'));
+  const { competiciones } = JSON.parse(fs.readFileSync('datos/partidos.json', 'utf8'));
   const now = Date.now();
-  for (const p of partidos) {
+  for (const c of competiciones) for (const p of c.partidos) {
     const ref = db.doc('partidos/' + p.id);
     const old = await ref.get();
     const o = old.exists ? old.data() : {};
-    const d = { rival: p.rival, tipo: 'Copa', fecha: p.fecha, hora: p.hora, local: p.local, lugar: p.lugar };
-    const changed = Object.keys(d).some(k => o[k] !== d[k]);
-    if (!changed) { console.log('sin cambios', p.id); continue; }
-    const extra = old.exists ? {} : { cita: '', formacion: '4-3-3', nos: '', ellos: '', convocados: [], nota: `${competicion} · Jornada ${p.jornada}` };
-    const vs = (p.local === '0' ? 'en ' : 'vs ') + p.rival;
-    await ref.set({ ...d, ...extra, actualizado: now, cambio: old.exists ? `Cambios en el partido ${vs}` : 'Calendario de la Copa ACUDE cargado' }, { merge: true });
-    console.log(old.exists ? 'actualizado' : 'creado', p.id);
+    const src = { ...p, tipo: c.tipo };
+    const prev = o._src ? JSON.parse(o._src) : {};
+    const d = {};
+    for (const k of KEYS) if (src[k] && src[k] !== o[k] && (!o[k] || o[k] === prev[k])) d[k] = src[k];
+    const vs = (src.local === '0' ? 'en ' : 'vs ') + src.rival;
+    if (!old.exists) {
+      Object.assign(d, { cita: '', formacion: '4-3-3', nos: '', ellos: '', convocados: [],
+        nota: `${c.nombre} · Jornada ${p.jornada}`,
+        cambio: `Calendario de ${c.tipo === 'Liga' ? 'la Liga' : 'la Copa'} ACUDE cargado` });
+    } else if (Object.keys(d).length) d.cambio = `Cambios en el partido ${vs}`;
+    if (!Object.keys(d).length && o._src === JSON.stringify(src)) { console.log('sin cambios', p.id); continue; }
+    if (Object.keys(d).length) d.actualizado = now;
+    await ref.set({ ...d, _src: JSON.stringify(src) }, { merge: true });
+    console.log(old.exists ? 'actualizado' : 'creado', p.id, Object.keys(d).join(','));
   }
 })().catch(e => { console.error(e.message); process.exit(1); });
