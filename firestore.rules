@@ -22,6 +22,7 @@ service cloud.firestore {
     match /weeks/{doc}        { allow read: if member(); allow write: if coach(); }
     match /plantilla/{doc}    { allow read: if member(); allow write: if coach(); }
     match /alineaciones/{doc} { allow read: if member(); allow write: if coach(); }
+    match /partidos/{doc}     { allow read: if member(); allow write: if coach(); }
     match /asistencia/{doc}   { allow read, write: if coach(); }
     match /apuntes/{uid}      { allow read: if member(); allow write: if member() && request.auth.uid == uid; }
   }
