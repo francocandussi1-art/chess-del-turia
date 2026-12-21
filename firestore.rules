@@ -1,12 +1,13 @@
 rules_version = '2';
 // Reglas de seguridad de la base de datos del Chess del Turia.
-// Los códigos de acceso se guardan en el documento config/codes (campos "team" y "coach"),
+// Los códigos de acceso se guardan en el documento config/codes (campos "team", "coach" y "admin"),
 // que nadie puede leer desde la app.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function member() { return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid)); }
-    function coach() { return member() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'coach'; }
+    function coach() { return member() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role in ['coach', 'admin']; }
+    function admin() { return member() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'admin'; }
     function codes() { return get(/databases/$(database)/documents/config/codes).data; }
 
     match /config/{doc} { allow read, write: if false; }
@@ -15,12 +16,14 @@ service cloud.firestore {
       allow read, delete: if signedIn() && request.auth.uid == uid;
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['role', 'code', 'at'])
-        && ((request.resource.data.role == 'player' && request.resource.data.code == codes().team)
-         || (request.resource.data.role == 'coach' && request.resource.data.code == codes().coach));
+        && request.resource.data.code is string && request.resource.data.code.size() > 0
+        && ((request.resource.data.role == 'player' && request.resource.data.code == codes().get('team', ''))
+         || (request.resource.data.role == 'coach' && request.resource.data.code == codes().get('coach', ''))
+         || (request.resource.data.role == 'admin' && request.resource.data.code == codes().get('admin', '')));
     }
 
     match /weeks/{doc}        { allow read: if member(); allow write: if coach(); }
-    match /plantilla/{doc}    { allow read: if member(); allow write: if coach(); }
+    match /plantilla/{doc}    { allow read: if member(); allow write: if admin(); }
     match /alineaciones/{doc} { allow read: if member(); allow write: if coach(); }
     match /partidos/{doc}     { allow read: if member(); allow write: if coach(); }
     match /asistencia/{doc}   { allow read, write: if coach(); }

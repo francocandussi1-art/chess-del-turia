@@ -168,6 +168,7 @@ textarea{min-height:70px}
 .srow .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.srow .bar i{display:block;height:100%}
 .srow b{text-align:right}
 body:not(.coach) .co{display:none!important}
+body:not(.admin) .ad{display:none!important}
 .rsvp{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .rsvp .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rsvp .top b{margin-right:auto}
@@ -228,7 +229,7 @@ body:not(.coach) .co{display:none!important}
 
 <section id="v-plantilla" hidden>
  <div class="h2row"><h2>Plantilla</h2><span class="mut small" id="sqCount"></span></div>
- <div class="card co">
+ <div class="card co ad">
   <h3 id="pfTitle" style="font-size:24px">Añadir jugador</h3>
   <form id="pForm" class="row" style="align-items:end">
    <div><label for="pNm">Nombre</label><input id="pNm" required placeholder="Nombre o apodo" autocomplete="off"></div>
@@ -295,7 +296,8 @@ body:not(.coach) .co{display:none!important}
  <div class="ist" id="istIos"><h3>iPhone o iPad (Safari)</h3><ol><li>Toca el botón <b>Compartir</b>: el cuadrado con la flecha hacia arriba, abajo en la pantalla.</li><li>Baja y toca <b>Añadir a pantalla de inicio</b>.</li><li>Ponle de nombre <b>Chess del Turia</b> y toca <b>Añadir</b>.</li></ol></div>
  <div class="ist" id="istAnd"><h3>Android</h3><p style="margin:0 0 6px"><b>Opción 1:</b> descarga la app (archivo APK) y ábrelo. Si el móvil lo pide, permite «instalar apps de esta fuente».</p><a class="btn" id="apkLink" href="#" style="display:inline-flex;align-items:center;text-decoration:none;margin-bottom:8px">Descargar APK</a><p style="margin:6px 0 4px"><b>Opción 2:</b> desde Chrome:</p><ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Toca <b>Añadir a pantalla de inicio</b> (o <b>Instalar app</b>).</li><li>Confirma con <b>Añadir</b>.</li></ol></div>
  <div class="ist"><h3>Enlace de la app</h3><p style="margin:0;overflow-wrap:anywhere" id="appUrl"></p></div>
- <p style="margin-top:14px"><button class="btn ghost" id="logout">Salir de la app en este móvil</button></p>
+ <p class="mut" id="roleTxt" style="margin:14px 0 0"></p>
+ <p style="margin-top:8px"><button class="btn ghost" id="logout">Salir de la app en este móvil</button></p>
 </div></dialog>
 <dialog id="mEdit"><button class="close" id="meClose" aria-label="Cerrar">✕</button><div class="dlg">
  <h2 id="meTitle">Nuevo partido</h2>
@@ -512,7 +514,7 @@ function renderSquad(){const l=sq();
  if(!st.db){$('pList').innerHTML='<div class="card empty"><h3>Plantilla no disponible</h3><p class="mut">No se puede conectar ahora. Revisa la conexión a internet.</p></div>';return}
  if(!l.length){$('pList').innerHTML='<div class="card empty"><h3>Aún no hay jugadores</h3><p class="mut">Añade el primero con su nombre y dorsal.</p></div>';return}
  const groups=[...POS,''].map(g=>[g,l.filter(p=>g?p.pos===g:!POS.includes(p.pos))]).filter(([,x])=>x.length);
- $('pList').innerHTML=groups.map(([g,x])=>`<h3 style="font-size:22px;margin:16px 0 4px">${esc(g||'Otros')} <span class="mut" style="font-family:Inter,sans-serif;font-size:14px">${x.length}</span></h3><div class="card" style="padding:4px 14px">`+x.map(p=>`<div class="prow"><span class="dor">${esc(p.dorsal||'–')}</span><span class="nm"><b>${esc(p.nombre)}</b>${st.canAsis?(()=>{const t=pstats(p.id),f=([a,b])=>b?Math.round(a/b*100)+'%':'–';return `<span>Entrenos ${f(t.e)} · Partidos ${t.p[0]}/${t.p[1]}</span>`})():''}</span><span><button class="rmp co" style="color:var(--ink)" data-edp="${esc(p.id)}">Editar</button><button class="rmp co" data-rmp="${esc(p.id)}">Quitar</button></span></div>`).join('')+'</div>').join('');
+ $('pList').innerHTML=groups.map(([g,x])=>`<h3 style="font-size:22px;margin:16px 0 4px">${esc(g||'Otros')} <span class="mut" style="font-family:Inter,sans-serif;font-size:14px">${x.length}</span></h3><div class="card" style="padding:4px 14px">`+x.map(p=>`<div class="prow"><span class="dor">${esc(p.dorsal||'–')}</span><span class="nm"><b>${esc(p.nombre)}</b>${st.canAsis?(()=>{const t=pstats(p.id),f=([a,b])=>b?Math.round(a/b*100)+'%':'–';return `<span>Entrenos ${f(t.e)} · Partidos ${t.p[0]}/${t.p[1]}</span>`})():''}</span><span><button class="rmp co ad" style="color:var(--ink)" data-edp="${esc(p.id)}">Editar</button><button class="rmp co ad" data-rmp="${esc(p.id)}">Quitar</button></span></div>`).join('')+'</div>').join('');
 }
 function resetPForm(){pEdit=null;$('pNm').value='';$('pDor').value='';$('pPos').value='Centrocampista';$('pfTitle').textContent='Añadir jugador';$('pSave').textContent='Añadir';$('pCancel').hidden=true;$('pWarn').textContent=''}
 function dorWarn(){const d=$('pDor').value.trim();const o=d&&st.squad.find(p=>String(p.dorsal)===d&&p.id!==pEdit);$('pWarn').textContent=o?`Ojo: el ${d} ya lo lleva ${o.nombre}.`:''}
@@ -594,10 +596,10 @@ async function shareConv(){const {m,sel}=cvCur;const l=sq().filter(p=>sel.has(p.
 
 /* ---------- Inscripciones de jugadores ---------- */
 const pName=id=>st.squad.find(p=>p.id===id);
-function whoCard(){if(!st.me||!st.squad.length)return '';const p=pName(st.mine?.jugador);
+function whoCard(){if(!st.me||!st.squad.length||st.mine?.jugador==='-staff')return '';const p=pName(st.mine?.jugador);
  if(p)return `<p class="mut small" style="margin:0 0 10px">Te apuntas como <b style="color:var(--ink)">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</b> · <button class="rmp" style="color:var(--acc);min-height:32px;padding:0" data-unwho="1">No soy yo</button></p>`;
  return `<div class="card" style="margin-bottom:12px;border:2px solid var(--acc)"><h3 style="font-size:24px">¿Quién eres?</h3><p class="mut small" style="margin:2px 0 8px">Elige tu nombre una vez para apuntarte a entrenamientos y partidos.</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="whoSel" style="flex:1 1 200px"><option value="">Elige tu nombre…</option>${sq().map(p=>`<option value="${esc(p.id)}">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</option>`).join('')}</select><button class="btn" data-setwho="1">Soy yo</button></div></div>`}
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="whoSel" style="flex:1 1 200px"><option value="">Elige tu nombre…</option>${sq().map(p=>`<option value="${esc(p.id)}">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</option>`).join('')}</select><button class="btn" data-setwho="1">Soy yo</button>${st.coach?'<button class="btn ghost" data-staff="1">No juego, soy del cuerpo técnico</button>':''}</div></div>`}
 function goers(key){const r={si:[],no:[]};st.apuntes.forEach(a=>{const v=a.ses?.[key];const p=pName(a.jugador);if(p&&(v==='si'||v==='no'))r[v].push(p)});return r}
 function rsvpBox(w,si){if(!st.me)return '';const key=aid(w.id,si),g=goers(key),mine=st.mine?.ses?.[key];const linked=!!pName(st.mine?.jugador);
  return `<div class="rsvp"><div class="top"><b>${g.si.length} van${g.no.length?` · ${g.no.length} no van`:''}</b>${linked?`<span class="yn"><button data-rsvp="${si}" data-v="si" aria-pressed="${mine==='si'}">Voy</button><button data-rsvp="${si}" data-v="no" aria-pressed="${mine==='no'}">No voy</button></span>`:'<span class="mut small">Elige quién eres arriba para apuntarte</span>'}</div>
@@ -720,6 +722,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   st.pos=(l.pos||[]).map(p=>[String(p[0]),+p[1]||0,+p[2]||0]);if(st.pos.length!==11)st.pos=null;st.names={...(l.nombres||{})};st.sel=-1;$('luName').value=l.nombre||'';renderForm();snap();return}
  if(t.dataset.rsvp){if(!st.mine?.jugador)return;const w=st.week,key=aid(w,+t.dataset.rsvp),ses={...(st.mine.ses||{})};ses[key]=ses[key]===t.dataset.v?null:t.dataset.v;if(!ses[key])delete ses[key];saveMine({...st.mine,ses});return}
  if(t.dataset.setwho){const v=$('whoSel')?.value;if(!v){toast('Elige tu nombre en la lista');return}saveMine({jugador:v,ses:st.mine?.ses||{}});return}
+ if(t.dataset.staff){saveMine({jugador:'-staff',ses:st.mine?.ses||{}});return}
  if(t.dataset.unwho){saveMine({jugador:'',ses:st.mine?.ses||{}});return}
  if(t.dataset.arm){openArm(+t.dataset.arm);return}
  if(t.dataset.swap){const i=+t.dataset.swap,n=+$('mN').value||1,cats=armCur.slots[i]?.[1]||[byId(armCur.plan[i])?.cat];const id=pickFor(cats,n,armCur.plan.filter(Boolean));if(id){armCur.plan[i]=id;drawPlan(false)}else toast('No hay otro ejercicio de ese tipo');return}
@@ -742,7 +745,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.mk){mark(t.dataset.mk,t.dataset.v);return}
  if(t.dataset.edp){const p=st.squad.find(x=>x.id===t.dataset.edp);if(!p)return;pEdit=p.id;$('pNm').value=p.nombre||'';$('pDor').value=p.dorsal||'';$('pPos').value=POS.includes(p.pos)?p.pos:'Centrocampista';
   $('pfTitle').textContent='Editar jugador';$('pSave').textContent='Guardar';$('pCancel').hidden=false;dorWarn();scrollTo({top:0});$('pNm').focus();return}
- if(t.dataset.rmp){if(t.dataset.sure){st.db?.doc('plantilla/'+t.dataset.rmp).delete().catch(()=>toast('Solo el entrenador puede quitar jugadores'))}else{t.dataset.sure=1;t.textContent='¿Seguro?'}return}
+ if(t.dataset.rmp){if(t.dataset.sure){st.db?.doc('plantilla/'+t.dataset.rmp).delete().catch(()=>toast('Solo el administrador puede quitar jugadores'))}else{t.dataset.sure=1;t.textContent='¿Seguro?'}return}
  if(t.id==='allP'){if(!asisCur)return;st.pend[asisCur.id]={...(st.pend[asisCur.id]||{}),...Object.fromEntries(st.squad.map(p=>[p.id,'P']))};renderAsis();renderWeeks();clearTimeout(saveT);saveT=setTimeout(flush,300);return}
  if(t.id==='seedBtn'){seedWeeks();return}
  if(t.id==='editWeek'){openEditor(st.weeks.find(w=>w.id===st.week));return}
@@ -761,7 +764,7 @@ $('meForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('me
  if(await save('partidos/'+id,d)){$('mEdit').close();toast('Partido guardado')}});
 $('meDel').onclick=async()=>{if(!meId||!st.db)return;if($('meDel').dataset.sure!=='1'){$('meDel').dataset.sure='1';$('meDel').textContent='¿Seguro? Toca otra vez';return}
  $('meDel').dataset.sure='';$('meDel').textContent='Borrar partido';try{await st.db.doc('partidos/'+meId).delete();$('mEdit').close();toast('Partido borrado')}catch{toast('Solo el entrenador puede borrar')}};$('iClose').onclick=()=>$('inst').close();
-$('instBtn').onclick=()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+$('instBtn').onclick=()=>{$('roleTxt').textContent=st.role?'Has entrado como '+({admin:'administrador',coach:'entrenador',player:'jugador'}[st.role])+'.':'';const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
  $('istIos').hidden=and;$('istAnd').hidden=ios;$('inst').showModal()};
 $('asis').addEventListener('close',()=>{clearTimeout(saveT);flush();asisCur=null});
 $('pForm').addEventListener('submit',async e=>{e.preventDefault();const nombre=$('pNm').value.trim();if(!nombre)return;
@@ -803,7 +806,7 @@ const SEED=[
 var fb=null;
 function askCode(fs,uid){return new Promise(res=>{$('login').hidden=false;setTimeout(()=>$('code').focus(),50);
  $('loginForm').onsubmit=async e=>{e.preventDefault();const code=$('code').value.trim().toUpperCase();if(!code)return;$('loginBtn').disabled=true;$('loginErr').textContent='';
-  for(const role of ['coach','player']){try{await fs.doc('members/'+uid).set({role,code,at:Date.now()});$('login').hidden=true;$('loginBtn').disabled=false;res(role);return}catch(err){if(err?.code==='unavailable'){$('loginErr').textContent='Sin conexión. Inténtalo de nuevo.';$('loginBtn').disabled=false;return}}}
+  for(const role of ['admin','coach','player']){try{await fs.doc('members/'+uid).set({role,code,at:Date.now()});$('login').hidden=true;$('loginBtn').disabled=false;res(role);return}catch(err){if(err?.code==='unavailable'){$('loginErr').textContent='Sin conexión. Inténtalo de nuevo.';$('loginBtn').disabled=false;return}}}
   $('loginErr').textContent='Código incorrecto. Pídeselo al entrenador.';$('loginBtn').disabled=false}})}
 async function connect(){
  const timer=setTimeout(()=>{if(!st.loaded){st.loaded=true;renderWeeks()}},12000);
@@ -820,7 +823,7 @@ async function connect(){
  let role=null;
  try{const m=await fs.doc('members/'+u.uid).get();if(m.exists)role=m.data().role}catch{}
  if(!role){clearTimeout(timer);role=await askCode(fs,u.uid)}
- const db=fs;st.db=db;st.me=u.uid;st.coach=role==='coach';st.roleKnown=true;document.body.classList.toggle('coach',st.coach);
+ const db=fs;st.db=db;st.me=u.uid;st.coach=role==='coach'||role==='admin';st.role=role;st.roleKnown=true;document.body.classList.toggle('coach',st.coach);document.body.classList.toggle('admin',role==='admin');
  db.collection('weeks').onSnapshot(qs=>{clearTimeout(timer);
   st.weeks=qs.docs.map(d=>({id:d.id,...d.data()})).filter(w=>typeof w.inicio==='string').sort((a,b)=>a.inicio<b.inicio?-1:1);
   if(!st.weeks.find(w=>w.id===st.week))st.week=pickWeek();st.loaded=true;renderWeeks();checkNews()},

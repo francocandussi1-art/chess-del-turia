@@ -16,7 +16,11 @@ App para el equipo de fútbol 11 Chess del Turia:
 - **Android:** descargan `ChessDelTuria.apk` desde *Releases* del repositorio.
 - **iPhone:** abren la web en Safari y tocan *Compartir → Añadir a pantalla de inicio*.
 
-**Cómo entran:** con el **código del equipo**. El entrenador entra con su **código de entrenador**.
+**Cómo entran:** los jugadores con el **código del equipo**, el entrenador con el **código de entrenador** y el administrador con el **código de administrador**.
+
+- **Administrador:** todo lo del entrenador, además de la plantilla (añadir, editar y quitar jugadores). Puede apuntarse como jugador.
+- **Entrenador:** semanas, armar entrenamientos, partidos, convocatorias, alineaciones y asistencia.
+- **Jugador:** ve el plan y se apunta (Voy / No voy).
 
 ## Cómo está hecha
 
@@ -44,7 +48,8 @@ App para el equipo de fútbol 11 Chess del Turia:
    - Colección: `config`
    - Documento: `codes`
    - Campo `team` (texto): el código del equipo en MAYÚSCULAS, por ejemplo `TURIA26`
-   - Campo `coach` (texto): tu código de entrenador en MAYÚSCULAS, distinto y secreto
+   - Campo `coach` (texto): el código del entrenador en MAYÚSCULAS, distinto y secreto
+   - Campo `admin` (texto): tu código de administrador en MAYÚSCULAS, distinto y secreto
 6. **Configuración del proyecto (rueda) → Tus apps → Web (`</>`)**. Registra la app y copia los valores `apiKey`, `authDomain`, `projectId` y `appId` en `web/firebase-config.js`.
 7. **Authentication → Configuración → Dominios autorizados → Agregar dominio:** `TU-USUARIO.github.io`.
 
@@ -60,7 +65,7 @@ El repositorio tiene que ser **público** para usar GitHub Pages gratis. En el r
 
 ### 3. Primer uso
 
-1. Abre la app y entra con tu código de entrenador.
+1. Abre la app y entra con tu código de administrador.
 2. En **Semana** pulsa *Cargar plan de ejemplo*, o crea tu primera semana.
 3. En **Plantilla** añade a los jugadores con su dorsal.
 4. Pulsa **Invitar** para mandar el enlace al grupo del equipo. Pasa el código del equipo aparte.
