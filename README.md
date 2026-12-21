@@ -78,3 +78,7 @@ Edita `config/codes` en Firestore. Los que ya entraron siguen dentro. Los nuevos
 
 - El APK es una compilación "debug" firmada automáticamente. Android pedirá permitir la instalación desde esa fuente. Para subirlo a Google Play hace falta firmarlo con una clave propia y una cuenta de desarrollador.
 - Para las tiendas oficiales (Google Play y App Store) se necesitan cuentas de desarrollador de pago.
+
+## Reglas de Firebase automáticas
+
+Cada cambio en `firestore.rules` subido a `main` se publica solo en Firebase con el flujo **Publicar reglas de Firebase**. Usa el secreto `FIREBASE_SERVICE_ACCOUNT` (la clave de la cuenta `firebase-adminsdk-…`, que tiene el rol *Administrador de reglas de Firebase*).
