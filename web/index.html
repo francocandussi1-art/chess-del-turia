@@ -395,7 +395,7 @@ function renderWeeks(){
  const ws=st.weeks;
  $('weekChips').innerHTML=ws.map(w=>`<button class="chip" aria-pressed="${w.id===st.week}" data-week="${esc(w.id)}">${fmt(w.inicio)}</button>`).join('');
  if(!st.loaded)return;
- if(!st.db){$('weekBody').innerHTML=`<div class="card empty"><h3>Plan no disponible</h3><p class="mut">No se puede conectar ahora. Revisa la conexión a internet. Los ejercicios y la pizarra funcionan igual.</p></div>`;return}
+ if(!st.db){$('weekBody').innerHTML=`<div class="card empty"><h3>Plan no disponible</h3><p class="mut">${esc(st.err||'No se puede conectar ahora. Revisa la conexión a internet.')} Los ejercicios y la pizarra funcionan igual.</p></div>`;return}
  const w=ws.find(x=>x.id===st.week);
  if(!w){$('weekBody').innerHTML=`<div class="card empty"><h3>Todavía no hay semanas</h3><p class="mut">El entrenador puede crear la primera con «Nueva semana».</p>${st.coach?'<button class="btn" id="seedBtn">Cargar plan de ejemplo</button>':''}</div>`;return}
  const m=w.partido||{};
@@ -646,7 +646,9 @@ async function connect(){
  if(window.FIREBASE_EMULATOR){auth.useEmulator('http://127.0.0.1:9099');fs.useEmulator('127.0.0.1',8080)}
  try{await fs.enablePersistence({synchronizeTabs:true})}catch{}
  let u=auth.currentUser||await new Promise(r=>{const off=auth.onAuthStateChanged(x=>{off();r(x)})});
- if(!u){try{u=(await auth.signInAnonymously()).user}catch{clearTimeout(timer);st.loaded=true;renderWeeks();renderSquad();toast('No se puede conectar. Revisa internet.');return}}
+ if(!u){try{u=(await auth.signInAnonymously()).user}catch(err){clearTimeout(timer);st.loaded=true;
+  const c=err?.code||'';st.err=c==='auth/admin-restricted-operation'||c==='auth/operation-not-allowed'?'Falta activar el acceso Anónimo en Firebase (Authentication › Método de acceso).':c==='auth/unauthorized-domain'?'Falta autorizar este dominio en Firebase (Authentication › Configuración › Dominios autorizados).':c==='auth/network-request-failed'?'Sin conexión a internet.':'No se pudo entrar ('+c+').';
+  renderWeeks();renderSquad();toast(st.err);return}}
  let role=null;
  try{const m=await fs.doc('members/'+u.uid).get();if(m.exists)role=m.data().role}catch{}
  if(!role){clearTimeout(timer);role=await askCode(fs,u.uid)}
