@@ -304,7 +304,7 @@ body:not(.admin) .ad{display:none!important}
  <form id="meForm">
   <div class="row">
    <div><label for="meRival">Rival</label><input id="meRival" required placeholder="Nombre del rival"></div>
-   <div><label for="meTipo">Competición</label><select id="meTipo"><option>Liga</option><option>Copa</option><option>Amistoso</option><option>Torneo</option></select></div>
+   <div><label for="meTipo">Competición</label><select id="meTipo"><option>Liga</option><option>Copa</option><option>Amistoso</option></select></div>
   </div>
   <div class="row">
    <div><label for="meFecha">Día</label><input id="meFecha" type="date" required></div>
@@ -466,7 +466,7 @@ function pickWeek(){const t=todayISO();const ws=st.weeks;if(!ws.length)return nu
 function renderWeeks(){
  const ws=st.weeks;
  $('weekChips').innerHTML=ws.map(w=>`<button class="chip" aria-pressed="${w.id===st.week}" data-week="${esc(w.id)}">${fmt(w.inicio)}</button>`).join('');
- if(!st.loaded)return;
+ if(!st.loaded)return;renderMatches();
  if(!st.db){$('weekBody').innerHTML=`<div class="card empty"><h3>Plan no disponible</h3><p class="mut">${esc(st.err||'No se puede conectar ahora. Revisa la conexión a internet.')} Los ejercicios y la pizarra funcionan igual.</p></div>`;return}
  const w=ws.find(x=>x.id===st.week);
  if(!w){$('weekBody').innerHTML=`<div class="card empty"><h3>Todavía no hay semanas</h3><p class="mut">El entrenador puede crear la primera con «Nueva semana».</p>${st.coach?'<button class="btn" id="seedBtn">Cargar plan de ejemplo</button>':''}</div>`;return}
@@ -478,7 +478,7 @@ function renderWeeks(){
  ${rsvpBox(w,si)}${st.coach?`<div class="coachrow"><button class="btn" data-arm="${si}">Armar entrenamiento</button></div>`:''}${asisBtn(w,si)}${s.n?`<p class="mut small" style="margin:0 0 8px">Armado para ${esc(s.n)} jugadores</p>`:''}
  <div class="grid">${(s.ej||[]).map(byId).filter(Boolean).map((d,i)=>dcard(d,'w'+si+'_'+i)).join('')}</div></div>`).join('')}
  <div style="margin-top:18px;display:flex;gap:8px"><button class="btn ghost co" id="editWeek">Editar esta semana</button></div>${summary()}`;
- renderMatches();
+ 
 }
 
 /* ---------- Asistencia ---------- */
@@ -575,10 +575,12 @@ function matchCard(m){const t=at(m.fecha,m.hora),past=t&&+t+2*36e5<Date.now(),ke
  </div></div>`}
 function renderMatches(){const el=$('mList');if(!st.loaded){return}
  if(!st.db){el.innerHTML='<div class="card empty"><h3>Partidos no disponibles</h3><p class="mut">No se puede conectar ahora.</p></div>';return}
- const now=Date.now()-2*36e5,ms=[...st.matches].sort((a,b)=>(a.fecha+a.hora)<(b.fecha+b.hora)?-1:1);
+ const all=[...st.matches],grp=m=>m.tipo==='Copa'?'Copa':m.tipo==='Liga'?'Liga':'Amistosos',f=(st.mf??=ls.get('ct_mf')||'');
+ const tabs=[['','Todos'],['Copa','Copa'],['Liga','Liga'],['Amistosos','Amistosos']].map(([k,l])=>{const n=k?all.filter(m=>grp(m)===k).length:all.length;return `<button class="chip" data-mf="${k}" aria-pressed="${f===k}">${l} <span class="mut">${n}</span></button>`}).join('');
+ const now=Date.now()-2*36e5,ms=all.filter(m=>!f||grp(m)===f).sort((a,b)=>(a.fecha+a.hora)<(b.fecha+b.hora)?-1:1);
  const up=ms.filter(m=>{const t=at(m.fecha,m.hora)||pd(m.fecha);return !t||+t>=now}),past=ms.filter(m=>!up.includes(m)).reverse();
  const rec=past.reduce((r,m)=>{if(m.nos===''||m.nos==null||m.ellos===''||m.ellos==null)return r;const a=+m.nos,b=+m.ellos;r[a>b?0:a===b?1:2]++;r[3]+=a;r[4]+=b;return r},[0,0,0,0,0]);
- el.innerHTML=(ms.length?'':`<div class="card empty"><h3>Aún no hay partidos</h3><p class="mut">${st.coach?'Crea el primero con «Nuevo partido».':'El entrenador los irá añadiendo.'}</p></div>`)
+ el.innerHTML=`<div class="chips" role="group" aria-label="Competición" style="margin-bottom:12px">${tabs}</div>`+(ms.length?'':f?`<div class="card empty"><h3>No hay partidos de ${f==='Amistosos'?'amistosos':f}</h3><p class="mut">${st.coach?'Créalo con «Nuevo partido» y elige la competición.':'Aparecerán aquí cuando se añadan.'}</p></div>`:`<div class="card empty"><h3>Aún no hay partidos</h3><p class="mut">${st.coach?'Crea el primero con «Nuevo partido».':'El entrenador los irá añadiendo.'}</p></div>`)
   +(up.length?`<h3 style="font-size:24px;margin:4px 0 10px">Próximos</h3>`+up.map(matchCard).join(''):'')
   +(past.length?`<h3 style="font-size:24px;margin:22px 0 4px">Jugados</h3>${rec[0]+rec[1]+rec[2]?`<p class="mut" style="margin:0 0 10px">${rec[0]} ganados · ${rec[1]} empatados · ${rec[2]} perdidos · goles ${rec[3]}–${rec[4]}</p>`:''}`+past.map(matchCard).join(''):'')}
 function openMatch(m){meId=m?.id||null;$('meTitle').textContent=m?'Editar partido':'Nuevo partido';$('meDel').hidden=!m;
@@ -733,6 +735,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.cals!=null){const w=st.weeks.find(x=>x.id===st.week);calForKey(aid(w.id,+t.dataset.cals));return}
  if(t.dataset.calkey){calForKey(t.dataset.calkey);return}
  if(t.dataset.rsvpk){if(!st.mine?.jugador)return;const key=t.dataset.rsvpk,ses={...(st.mine.ses||{})};ses[key]=ses[key]===t.dataset.v?null:t.dataset.v;if(!ses[key])delete ses[key];saveMine({...st.mine,ses});return}
+ if(t.dataset.mf!=null){st.mf=t.dataset.mf;ls.set('ct_mf',st.mf);renderMatches();return}
  if(t.dataset.medit){openMatch(st.matches.find(x=>x.id===t.dataset.medit));return}
  if(t.dataset.conv){openConv(t.dataset.conv);return}
  if(t.dataset.cvp){const s2=cvCur.sel;s2.has(t.dataset.cvp)?s2.delete(t.dataset.cvp):s2.add(t.dataset.cvp);renderConv();return}
