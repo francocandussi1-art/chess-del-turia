@@ -1,0 +1,11 @@
+{
+  "competicion": "ACUDE · Copa Delegación Sábados G-2 (temporada 26/27)",
+  "partidos": [
+    {"id": "acude-copa-j1", "jornada": 1, "fecha": "2026-11-28", "hora": "15:00", "rival": "La Vieja Escuela F.C.", "local": "1", "lugar": "Polideportivo Municipal de Benetússer"},
+    {"id": "acude-copa-j2", "jornada": 2, "fecha": "2027-01-23", "hora": "17:00", "rival": "Bosteros en Valencia", "local": "0", "lugar": "La Coma, Paterna"},
+    {"id": "acude-copa-j3", "jornada": 3, "fecha": "2027-02-13", "hora": "15:00", "rival": "Imposibles del Levante", "local": "0", "lugar": "La Malvarrosa, Valencia"},
+    {"id": "acude-copa-j4", "jornada": 4, "fecha": "2027-03-06", "hora": "15:00", "rival": "Bosteros en Valencia", "local": "1", "lugar": "Polideportivo Municipal de Benetússer"},
+    {"id": "acude-copa-j5", "jornada": 5, "fecha": "2027-04-03", "hora": "15:00", "rival": "La Vieja Escuela F.C.", "local": "0", "lugar": "La Coma, Paterna"},
+    {"id": "acude-copa-j6", "jornada": 6, "fecha": "2027-05-08", "hora": "15:00", "rival": "Imposibles del Levante", "local": "1", "lugar": "Polideportivo Municipal de Benetússer"}
+  ]
+}
