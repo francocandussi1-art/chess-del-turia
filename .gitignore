@@ -1,0 +1,4 @@
+node_modules/
+android-app/android/
+*.log
+.DS_Store

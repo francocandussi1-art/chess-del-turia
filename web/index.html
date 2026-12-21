@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess del Turia</title>
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Plan de entrenamiento, ejercicios y tácticas del Chess del Turia.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chess Turia">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f1,#0c0d0c);--card:light-dark(#fff,#171917);--ink:light-dark(#111,#f1f1ee);--mut:light-dark(#5c605c,#a3a8a2);
+--line:light-dark(#dcdcd6,#2a2d2a);--k:#111;--acc:#ff6a13;--grass:#2f7a3d;--grass2:#2a6f37}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:6;background:#111;color:#fff;padding:14px max(16px,env(safe-area-inset-left)) 16px;padding-top:max(14px,env(safe-area-inset-top));overflow:hidden}
+header::after{content:"";position:absolute;right:-10px;top:0;bottom:0;width:150px;opacity:.16;
+background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/28px 28px;mask:linear-gradient(90deg,transparent,#000)}
+.brand{display:flex;align-items:center;gap:12px;max-width:1000px;margin:auto;position:relative;z-index:1}
+.brand svg{flex:none}
+.brand h1{font-size:30px}
+.brand>div{flex:1}
+.hbtn{flex:none;border:2px solid #444;background:transparent;color:#fff;border-radius:10px;min-height:40px;padding:6px 12px;font-weight:700;font-size:14px}
+#login{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-left));overflow:auto}
+#login[hidden]{display:none}
+#login .box{width:min(420px,100%);text-align:center}
+#login h1{font-size:40px;margin:14px 0 4px}#login p{color:#c9ccc8;margin:0 0 18px}
+#login input{background:#1c1e1c;border-color:#3a3d3a;color:#fff;text-align:center;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+#login .btn{width:100%;margin-top:12px;font-size:17px}
+#login .err{color:#ff8a5c;min-height:1.5em;margin-top:10px;font-weight:600}
+#login::before{content:"";position:absolute;inset:0;opacity:.07;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/36px 36px;pointer-events:none}
+@media(max-width:480px){header{padding-block:10px}.brand svg{width:36px;height:36px}.brand h1{font-size:24px}.brand p{font-size:12px}.h2row h2{font-size:30px}main{padding-inline:12px}}
+@media(max-width:360px){.brand p{display:none}.hbtn{padding:6px 8px}}
+.brand p{margin:0;color:#c9ccc8;font-size:14px}
+main{max-width:1000px;margin:auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+section[hidden]{display:none}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#111;display:grid;grid-template-columns:repeat(4,1fr);
+padding-bottom:env(safe-area-inset-bottom);z-index:5;border-top:3px solid var(--acc)}
+nav.tabs a{-webkit-user-select:none;user-select:none;color:#bfc3bf;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;font-size:13px;font-weight:600;min-height:56px}
+nav.tabs a[aria-current=page]{color:#fff}
+nav.tabs a{position:relative}nav.tabs a.dot::after{content:"";position:absolute;top:7px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--acc);border:2px solid #111}
+.news{position:sticky;top:var(--hh,64px);z-index:5;background:var(--acc);color:#111;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left));flex-wrap:wrap}
+.news[hidden]{display:none}
+.news p{margin:0;flex:1 1 200px;font-weight:600;line-height:1.3}.news p b{display:block;font-size:13px}
+.news .btn{background:#111;color:#fff;min-height:40px;padding:6px 14px}
+.news .x{border:0;background:transparent;font-size:20px;width:40px;height:40px;color:#111}
+nav.tabs a[aria-current=page] svg{color:var(--acc)}
+.h2row{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.h2row h2{font-size:34px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--acc);color:#111;font-weight:700}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hero{background:var(--grass);color:#fff;border-radius:16px;padding:18px;position:relative;overflow:hidden;
+background-image:repeating-linear-gradient(90deg,transparent 0 40px,rgba(0,0,0,.08) 40px 80px)}
+.hero h3{font-size:clamp(28px,6vw,44px);margin:4px 0 6px}
+.hero .lbl{font-weight:700;font-size:14px;color:#d8f0d8}
+.hero p{margin:0;max-width:62ch}
+.match{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.28);border-radius:12px;padding:10px 12px}
+.match b{font-size:17px}
+.sess{margin-top:18px}
+.sess h3{font-size:26px}
+.sess .foco{margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.dcard{text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:14px;display:flex;flex-direction:column}
+.dcard svg{display:block;width:100%;height:auto}
+.dcard div{padding:10px 12px 12px}
+.dcard b{display:block;font-size:17px;line-height:1.25}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc)}
+.meta{font-size:13px;color:var(--mut)}
+.empty{text-align:center;padding:36px 16px}
+.empty h3{font-size:28px;margin-bottom:6px}
+dialog{border:0;padding:0;width:min(720px,100%);max-height:94vh;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);margin:auto auto 0}
+@media(min-width:760px){dialog{border-radius:18px;margin:auto}}
+@media(max-width:759px){dialog{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;margin:0}.dlg{padding-bottom:calc(32px + env(safe-area-inset-bottom))}.close{top:max(8px,env(safe-area-inset-top))}}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:16px 18px 24px}
+.dlg h2{font-size:32px;margin:4px 0 6px}
+.dlg h4{margin:16px 0 4px;font-size:15px}
+.dlg ol,.dlg ul{margin:0;padding-left:20px}
+.dlg li{margin:3px 0}
+.close{position:sticky;top:0;float:right;margin:10px;width:44px;height:44px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px;z-index:2}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.facts span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.key i{display:inline-block;width:26px;height:0;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
+.key i.d{border-top-style:dashed}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:820px){.board{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
+#pitch{width:100%;height:auto;touch-action:none;border-radius:14px;display:block;max-height:76vh}
+.tok{cursor:grab}
+.tok.sel circle{stroke:var(--acc);stroke-width:1.2}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.picks .chip{min-height:38px;padding:6px 12px;font-size:13px}
+.sbox{border:2px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.ist{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px}.ist h3{font-size:22px;margin-bottom:4px}.ist ol{margin:0;padding-left:20px}.ist li{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20;max-width:90vw}
+.lineups{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.lineups button{text-align:left}
+.pro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.pro div{background:var(--bg);border-radius:10px;padding:10px}
+.pro b{font-size:13px}
+.abtn{margin:0 0 10px;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
+.abtn .bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.abtn .bar i{display:block;height:100%;background:var(--grass)}
+.abtn b{white-space:nowrap}
+.cnt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.cnt span{border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
+.cP{background:#2f7a3d;color:#fff}.cA{background:#c8321e;color:#fff}.cJ{background:#ffd23f;color:#111}.cN{background:var(--bg)}
+.plist{display:flex;flex-direction:column;gap:6px}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.prow .dor{font-family:Anton,Impact,sans-serif;font-size:20px;text-align:center}
+.prow .nm b{display:block;line-height:1.2}.prow .nm span{font-size:13px;color:var(--mut)}
+.seg{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;width:44px;min-height:40px;font-weight:700}
+.seg button[aria-pressed=true][data-v=P]{background:#2f7a3d;color:#fff}.seg button[aria-pressed=true][data-v=A]{background:#c8321e;color:#fff}.seg button[aria-pressed=true][data-v=J]{background:#ffd23f;color:#111}
+.rmp{border:0;background:transparent;color:#c8321e;font-weight:700;min-height:40px;padding:0 8px}
+.srow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.srow .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.srow .bar i{display:block;height:100%}
+.srow b{text-align:right}
+body:not(.coach) .co{display:none!important}
+.rsvp{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.rsvp .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rsvp .top b{margin-right:auto}
+.yn{display:flex;gap:6px}.yn button{min-height:44px;min-width:76px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.yn button[aria-pressed=true][data-v=si]{background:#2f7a3d;border-color:#2f7a3d;color:#fff}
+.yn button[aria-pressed=true][data-v=no]{background:#c8321e;border-color:#c8321e;color:#fff}
+.who{font-size:14px;color:var(--mut);margin:6px 0 0}
+.who b{color:var(--ink)}
+.coachrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.coachrow .btn{min-height:44px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.slot b{display:block;line-height:1.25}
+.slot .tag{font-size:12px}
+.tot{font-weight:700;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.dcard{transition:transform .15s}.dcard:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+<section id="login" hidden>
+ <div class="box">
+  <svg width="84" height="84" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 40 9v13c0 11-7 18-17 21C13 40 6 33 6 22V9z" fill="#fff"/><path d="M23 6 37 11v11c0 9-6 15-14 18C15 37 9 31 9 22V11z" fill="#111"/><path d="M18 33h10l-1-3h-8zm1-4h8l-1-8 3-3-2-4-3 1-2-3-3 3 1 3-2 3z" fill="#ff6a13"/></svg>
+  <h1>Chess del Turia</h1>
+  <p id="loginMsg">Escribe el código del equipo para entrar. Te lo da el entrenador.</p>
+  <form id="loginForm"><label for="code" style="text-align:left;color:#c9ccc8">Código del equipo</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TURIA26" required>
+  <button class="btn" type="submit" id="loginBtn">Entrar</button></form>
+  <p class="err" id="loginErr"></p>
+ </div>
+</section>
+<header>
+ <div class="brand">
+  <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 40 9v13c0 11-7 18-17 21C13 40 6 33 6 22V9z" fill="#fff"/><path d="M23 6 37 11v11c0 9-6 15-14 18C15 37 9 31 9 22V11z" fill="#111"/><path d="M18 33h10l-1-3h-8zm1-4h8l-1-8 3-3-2-4-3 1-2-3-3 3 1 3-2 3z" fill="#ff6a13"/></svg>
+  <div><h1>Chess del Turia</h1><p>Entrenamientos · Fútbol 11</p></div>
+  <button class="hbtn co" id="shareBtn">Invitar</button>
+  <button class="hbtn" id="instBtn">Instalar</button>
+ </div>
+</header>
+
+<div class="news" id="news" hidden role="status"><p id="newsTxt"></p><button class="btn" id="newsGo">Ver</button><button class="x" id="newsX" aria-label="Cerrar aviso">✕</button></div>
+<main>
+<section id="v-semana">
+ <div class="h2row"><h2>Plan semanal</h2><button class="btn ghost co" id="newWeek">Nueva semana</button></div>
+ <div class="chips" id="weekChips" aria-label="Semanas"></div>
+ <div id="weekBody"><p class="mut">Cargando el plan…</p></div>
+</section>
+
+<section id="v-ejercicios" hidden>
+ <div class="h2row"><h2>Ejercicios</h2><span class="mut small" id="drillCount"></span></div>
+ <input id="q" type="search" placeholder="Buscar: rondo, presión, centros…" aria-label="Buscar ejercicio">
+ <div class="chips" id="catChips" style="margin-top:10px"></div>
+ <div class="grid" id="drillGrid" style="margin-top:6px"></div>
+</section>
+
+<section id="v-plantilla" hidden>
+ <div class="h2row"><h2>Plantilla</h2><span class="mut small" id="sqCount"></span></div>
+ <div class="card co">
+  <h3 id="pfTitle" style="font-size:24px">Añadir jugador</h3>
+  <form id="pForm" class="row" style="align-items:end">
+   <div><label for="pNm">Nombre</label><input id="pNm" required placeholder="Nombre o apodo" autocomplete="off"></div>
+   <div><label for="pDor">Dorsal</label><input id="pDor" type="number" min="1" max="99" inputmode="numeric" placeholder="10"></div>
+   <div><label for="pPos">Posición</label><select id="pPos"><option>Portero</option><option>Defensa</option><option selected>Centrocampista</option><option>Delantero</option></select></div>
+   <div style="display:flex;gap:8px"><button class="btn" type="submit" id="pSave" style="flex:1">Añadir</button><button class="btn ghost" type="button" id="pCancel" hidden>Cancelar</button></div>
+  </form>
+  <p class="mut small" id="pWarn" style="margin:8px 0 0;min-height:1.4em"></p>
+ </div>
+ <div id="pList" style="margin-top:8px"></div>
+</section>
+
+<section id="v-tacticas" hidden>
+ <div class="h2row"><h2>Formaciones</h2><span class="mut small">Arrastra a los jugadores</span></div>
+ <div class="chips" id="formChips"></div>
+ <div class="board">
+  <div><svg id="pitch" viewBox="0 0 68 105" role="img" aria-label="Pizarra táctica"></svg></div>
+  <div>
+   <div class="card">
+    <h3 id="fTitle" style="font-size:30px"></h3>
+    <p id="fIdea" style="margin:6px 0 0"></p>
+    <div class="pro"><div><b>Fortalezas</b><p id="fPro" class="small" style="margin:4px 0 0"></p></div><div><b>Riesgos</b><p id="fCon" class="small" style="margin:4px 0 0"></p></div></div>
+    <h4 style="margin:14px 0 6px">Ejercicios para trabajarla</h4>
+    <div class="picks" id="fDrills"></div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <label for="pName">Jugador en la posición seleccionada</label>
+    <input id="pName" list="squadNames" placeholder="Toca una ficha y elige o escribe su nombre" disabled><datalist id="squadNames"></datalist>
+    <label for="luName">Nombre de la alineación</label>
+    <input id="luName" placeholder="Ej.: Titular vs. presión alta">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+     <button class="btn co" id="saveLu">Guardar alineación</button>
+     <button class="btn ghost" id="resetLu">Restablecer</button>
+    </div>
+    <h4 style="margin:16px 0 0">Alineaciones guardadas</h4>
+    <div class="lineups" id="luList"><p class="mut small">Aún no hay ninguna.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+ <a href="#semana"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</a>
+ <a href="#ejercicios"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/></svg>Ejercicios</a>
+ <a href="#plantilla"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>Plantilla</a>
+ <a href="#tacticas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 12h16"/><circle cx="12" cy="12" r="2.5"/></svg>Tácticas</a>
+</nav>
+
+<dialog id="dlg"><button class="close" id="dClose" aria-label="Cerrar">✕</button><div class="dlg" id="dBody"></div></dialog>
+<dialog id="asis"><button class="close" id="aClose" aria-label="Cerrar">✕</button><div class="dlg">
+ <span class="tag" id="aWeek"></span><h2 id="aTitle">Asistencia</h2>
+ <div class="cnt" id="aCnt"></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ghost" id="copyGo" style="min-height:40px;padding:6px 12px">Copiar apuntados</button><button class="btn ghost" id="allP" style="min-height:40px;padding:6px 12px">Todos presentes</button><span class="mut small" style="align-self:center">P presente · A ausente · J justificada</span></div>
+ <div class="plist" id="aList"></div>
+ <a class="btn ghost" href="#plantilla" id="goSquad" style="display:inline-flex;align-items:center;margin-top:14px;text-decoration:none">Gestionar plantilla</a>
+ <p class="mut small" style="margin:14px 0 0">Solo el entrenador ve y marca la asistencia. Se guarda sola al tocar.</p>
+</div></dialog>
+<dialog id="inst"><button class="close" id="iClose" aria-label="Cerrar">✕</button><div class="dlg">
+ <h2>Instalar en el móvil</h2>
+ <p style="margin:0 0 6px">Instálala y se abre como cualquier app, con su icono.</p>
+ <button class="btn" id="nativeInst" hidden style="width:100%;margin:6px 0">Instalar ahora</button>
+ <div class="ist" id="istIos"><h3>iPhone o iPad (Safari)</h3><ol><li>Toca el botón <b>Compartir</b>: el cuadrado con la flecha hacia arriba, abajo en la pantalla.</li><li>Baja y toca <b>Añadir a pantalla de inicio</b>.</li><li>Ponle de nombre <b>Chess del Turia</b> y toca <b>Añadir</b>.</li></ol></div>
+ <div class="ist" id="istAnd"><h3>Android</h3><p style="margin:0 0 6px"><b>Opción 1:</b> descarga la app (archivo APK) y ábrelo. Si el móvil lo pide, permite «instalar apps de esta fuente».</p><a class="btn" id="apkLink" href="#" style="display:inline-flex;align-items:center;text-decoration:none;margin-bottom:8px">Descargar APK</a><p style="margin:6px 0 4px"><b>Opción 2:</b> desde Chrome:</p><ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Toca <b>Añadir a pantalla de inicio</b> (o <b>Instalar app</b>).</li><li>Confirma con <b>Añadir</b>.</li></ol></div>
+ <div class="ist"><h3>Enlace de la app</h3><p style="margin:0;overflow-wrap:anywhere" id="appUrl"></p></div>
+ <p style="margin-top:14px"><button class="btn ghost" id="logout">Salir de la app en este móvil</button></p>
+</div></dialog>
+<dialog id="arm"><button class="close" id="mClose" aria-label="Cerrar">✕</button><div class="dlg">
+ <span class="tag" id="mWeek"></span><h2 id="mTitle">Armar entrenamiento</h2>
+ <p class="mut small" id="mInfo" style="margin:0"></p>
+ <div class="row">
+  <div><label for="mN">Jugadores que vienen</label><input id="mN" type="number" min="1" max="40" inputmode="numeric"></div>
+  <div><label for="mDur">Duración</label><select id="mDur"><option value="60">60 min</option><option value="75">75 min</option><option value="90" selected>90 min</option></select></div>
+  <div><label for="mFoco">Foco</label><select id="mFoco"></select></div>
+ </div>
+ <label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="mFis" style="width:22px;min-height:22px"> Incluir trabajo físico</label>
+ <button class="btn" id="mGen" style="margin-top:10px">Armar entrenamiento</button>
+ <div id="mPlan"></div>
+</div></dialog>
+<dialog id="edit"><button class="close" id="eClose" aria-label="Cerrar">✕</button><div class="dlg">
+ <h2 id="eTitle">Nueva semana</h2>
+ <form id="wForm">
+  <div class="row">
+   <div><label for="wStart">Lunes de la semana</label><input id="wStart" type="date" required></div>
+   <div><label for="wTitle">Título</label><input id="wTitle" required placeholder="Ej.: Presión alta"></div>
+  </div>
+  <label for="wObj">Objetivo de la semana</label><textarea id="wObj" placeholder="Qué queremos mejorar"></textarea>
+  <label for="wMsg">Aviso para el equipo (opcional)</label><input id="wMsg" placeholder="Ej.: El jueves entrenamos a las 20:00">
+  <div class="row">
+   <div><label for="wRival">Próximo rival</label><input id="wRival" placeholder="Por confirmar"></div>
+   <div><label for="wDate">Día y hora del partido</label><input id="wDate" placeholder="Sáb 10:00"></div>
+   <div><label for="wForm2">Formación prevista</label><select id="wForm2"></select></div>
+  </div>
+  <div id="sessBoxes"></div>
+  <button type="button" class="btn ghost" id="addSess" style="margin-top:10px">Añadir sesión</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+   <button class="btn" type="submit">Guardar semana</button>
+   <button class="btn ghost" type="button" id="delWeek" hidden>Borrar semana</button>
+  </div>
+ </form>
+</div></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="ejercicios.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Biblioteca de ejercicios ----------
+ diagrama: viewBox 100x64. p=jugador [x,y,equipo A/B/N/P,etiqueta] c=cono b=balón
+ a=flecha [x1,y1,x2,y2,tipo pase|run|drib] R=zona [x,y,w,h,tinte] L=línea G=portería [x,y,lado] T=texto */
+const CATS=['Calentamiento','Posesión','Salida de balón','Presión','Transiciones','Finalización','Defensa','Balón parado','Físico','Juego real'];
+const D=window.EJERCICIOS||[];
+
+/* ---------- Formaciones (x 0-100 izquierda a derecha, y 0-100 arriba = ataque) ---------- */
+const B4=[['POR',50,93],['LI',14,73],['DFC',37,78],['DFC',63,78],['LD',86,73]];
+const F={
+'4-4-2':{p:[...B4,['MI',14,48],['MC',38,52],['MC',62,52],['MD',86,48],['DC',38,24],['DC',62,24]],
+ idea:'Dos líneas de cuatro muy compactas y dos puntas. Sencilla de entender y ordenada.',pro:'Equilibrio, bandas cubiertas, dos delanteros para presionar a los centrales.',con:'Inferioridad en el centro contra tres medios. Pide mucho trabajo a los dos centrocampistas.',ej:['bascula','banda21','centros']},
+'4-3-3':{p:[...B4,['MCD',50,60],['MC',30,46],['MC',70,46],['EI',15,24],['DC',50,18],['ED',85,24]],
+ idea:'Tres medios con pivote y tres delanteros. Ideal para presionar arriba y tener el balón.',pro:'Presión alta con tres, amplitud con los extremos, triángulos en el centro.',con:'Espacio a la espalda de los laterales si los extremos no bajan.',ej:['presion-alta','posesion663','tres-zonas']},
+'4-2-3-1':{p:[...B4,['MCD',38,62],['MCD',62,62],['MI',15,38],['MP',50,38],['MD',85,38],['DC',50,18]],
+ idea:'Doble pivote que protege y un mediapunta libre entre líneas.',pro:'Muy sólida al perder el balón, buena para la transición ofensiva.',con:'El delantero puede quedar aislado; los pivotes deben salir con balón.',ej:['salida3','oleadas32','presion5']},
+'3-5-2':{p:[['POR',50,93],['DFC',28,77],['DFC',50,80],['DFC',72,77],['CI',8,48],['MC',33,54],['MCD',50,64],['MC',67,54],['CD',92,48],['DC',38,22],['DC',62,22]],
+ idea:'Tres centrales, carrileros que hacen toda la banda y dos puntas.',pro:'Superioridad en el centro y en la salida de balón.',con:'Carrileros con mucho desgaste; peligro si atacan por banda en 2 contra 1.',ej:['tres-zonas','salida3','banda21']},
+'5-3-2':{p:[['POR',50,93],['CI',10,68],['DFC',30,78],['DFC',50,80],['DFC',70,78],['CD',90,68],['MC',30,52],['MC',50,56],['MC',70,52],['DC',38,24],['DC',62,24]],
+ idea:'Bloque bajo y seguro, para salir al contraataque.',pro:'Muy difícil de superar por dentro, ideal contra rivales superiores.',con:'Poca presión arriba; depende de transiciones rápidas.',ej:['bascula','1v1canal','oleadas32']},
+'4-1-4-1':{p:[...B4,['MCD',50,63],['MI',14,42],['MC',36,46],['MC',64,46],['MD',86,42],['DC',50,20]],
+ idea:'Un pivote por delante de la defensa y cuatro medios en línea.',pro:'Cierra muy bien el centro y llena el medio campo.',con:'El delantero centro está solo; hay que llegar desde segunda línea.',ej:['posesion663','presion5','centros']}
+};
+const FK=Object.keys(F);
+
+/* ---------- Dibujo SVG ---------- */
+const COL={A:['#111','#fff'],B:['#ff6a13','#111'],N:['#ffd23f','#111'],P:['#2a8cff','#fff']};
+function zig(x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),n=Math.max(4,Math.round(L/3)),ux=-dy/L,uy=dx/L;let d=`M${x1} ${y1}`;for(let i=1;i<n;i++){const t=i/n,o=(i%2?1:-1)*1.2;d+=` L${(x1+dx*t+ux*o).toFixed(1)} ${(y1+dy*t+uy*o).toFixed(1)}`}return d+` L${x2} ${y2}`}
+function diagram(items,uid){
+ let s=`<svg viewBox="0 0 100 64" aria-hidden="true"><defs>
+ <pattern id="st${uid}" width="20" height="64" patternUnits="userSpaceOnUse"><rect width="10" height="64" fill="#2f7a3d"/><rect x="10" width="10" height="64" fill="#2a6f37"/></pattern>
+ <marker id="mw${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#fff"/></marker>
+ <marker id="my${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffd23f"/></marker></defs>
+ <rect width="100" height="64" fill="url(#st${uid})"/><rect x="1" y="1" width="98" height="62" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".4"/>`;
+ const top=[];
+ for(const it of items){const [k,...a]=it;
+  if(k==='R')s+=`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" fill="${a[4]==='t'?'rgba(255,255,255,.08)':'none'}" stroke="#fff" stroke-width=".5"${a[4]==='l'||a[4]==='r'?'':' stroke-dasharray="1.5 1"'}/>`;
+  else if(k==='L')s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#fff" stroke-width=".5"/>`;
+  else if(k==='G'){const w=2.5,h=8,x=a[2]==='l'?a[0]-w:a[0];s+=`<rect x="${x}" y="${a[1]-h/2}" width="${w}" height="${h}" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width=".6"/>`}
+  else if(k==='c')s+=`<path d="M${a[0]-1.6} ${a[1]+1.4}h3.2l-1.6-3.4z" fill="#ff9d2e" stroke="#7a3d00" stroke-width=".2"/>`;
+  else if(k==='a'){const [x1,y1,x2,y2,t]=a;
+   if(t==='drib')s+=`<path d="${zig(x1,y1,x2,y2)}" fill="none" stroke="#ffd23f" stroke-width=".55" marker-end="url(#my${uid})"/>`;
+   else s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width=".55"${t==='run'?' stroke-dasharray="1.6 1.1"':''} marker-end="url(#mw${uid})"/>`}
+  else if(k==='T')top.push(`<text x="${a[0]}" y="${a[1]}" font-size="3" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">${esc(a[2])}</text>`);
+  else if(k==='p'){const [bg,fg]=COL[a[2]];top.push(`<circle cx="${a[0]}" cy="${a[1]}" r="2.6" fill="${bg}" stroke="#fff" stroke-width=".4"/>`+(a[3]?`<text x="${a[0]}" y="${a[1]-3.6}" font-size="2.4" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">${esc(a[3])}</text>`:''))}
+  else if(k==='b')top.push(`<circle cx="${a[0]}" cy="${a[1]}" r="1.1" fill="#fff" stroke="#111" stroke-width=".3"/>`);
+ }
+ return s+top.join('')+'</svg>';
+}
+
+/* ---------- Estado ---------- */
+const st={roleKnown:false,me:null,mine:null,apuntes:[],coach:false,squad:[],att:{},pend:{},canAsis:false,cat:'Todos',q:'',form:'4-3-3',pos:null,names:{},sel:-1,weeks:[],week:null,lineups:[],db:null,loaded:false};
+let toastT;function toast(m){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3200)}
+const byId=id=>D.find(d=>d.id===id);
+const jt=d=>/^[\d–\s]+$/.test(String(d.j))?d.j+' jugadores':String(d.j);
+
+/* ---------- Ejercicios ---------- */
+function dcard(d,i){return `<button class="dcard" data-drill="${d.id}">${diagram(d.d,'c'+i+d.id)}<div><span class="tag">${esc(d.cat)}</span><b>${esc(d.n)}</b><span class="meta">${d.min} min · ${esc(jt(d))} · ${esc(d.area)}</span></div></button>`}
+function renderDrills(){
+ $('catChips').innerHTML=['Todos',...CATS].map(c=>`<button class="chip" aria-pressed="${st.cat===c}" data-cat="${c}">${c}</button>`).join('');
+ const q=st.q.toLowerCase();
+ const list=D.filter(d=>(st.cat==='Todos'||d.cat===st.cat)&&(!q||(d.n+' '+d.obj+' '+d.cat).toLowerCase().includes(q)));
+ $('drillGrid').innerHTML=list.length?list.map(dcard).join(''):'<p class="mut">No hay ejercicios con ese filtro.</p>';
+ $('drillCount').textContent=D.length+' ejercicios';
+}
+function openDrill(id){const d=byId(id);if(!d)return;
+ $('dBody').innerHTML=`<span class="tag">${esc(d.cat)}</span><h2>${esc(d.n)}</h2>
+ <div class="facts"><span>${d.min} min</span><span>${esc(jt(d))}</span><span>${esc(d.area)}</span></div>
+ <div style="border-radius:12px;overflow:hidden">${diagram(d.d,'dlg')}</div>
+ <div class="key"><span><i></i>pase</span><span><i class="d"></i>desmarque</span><span style="color:#c9a100"><i style="border-color:#ffd23f"></i>conducción</span><span><b style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#111;border:1px solid #888;vertical-align:-1px;margin-right:4px"></b>nosotros</span><span><b style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff6a13;border:1px solid #888;vertical-align:-1px;margin-right:4px"></b>rival</span><span><b style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffd23f;border:1px solid #888;vertical-align:-1px;margin-right:4px"></b>comodín</span><span><b style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#2a8cff;border:1px solid #888;vertical-align:-1px;margin-right:4px"></b>portero</span></div>
+ <h4>Objetivo</h4><p style="margin:0">${esc(d.obj)}</p>
+ <h4>Cómo se hace</h4><ol>${d.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+ <h4>Puntos clave</h4><ul>${d.claves.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+ <h4>Variante</h4><p style="margin:0">${esc(d.var)}</p>`;
+ $('dlg').showModal();
+}
+
+/* ---------- Semana ---------- */
+function todayISO(){const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+function fmt(iso){const [y,m,d]=String(iso).split('-').map(Number);if(!y)return esc(iso);return new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}
+function pickWeek(){const t=todayISO();const ws=st.weeks;if(!ws.length)return null;
+ const cur=[...ws].reverse().find(w=>w.inicio<=t);return (cur||ws[0]).id}
+function renderWeeks(){
+ const ws=st.weeks;
+ $('weekChips').innerHTML=ws.map(w=>`<button class="chip" aria-pressed="${w.id===st.week}" data-week="${esc(w.id)}">${fmt(w.inicio)}</button>`).join('');
+ if(!st.loaded)return;
+ if(!st.db){$('weekBody').innerHTML=`<div class="card empty"><h3>Plan no disponible</h3><p class="mut">No se puede conectar ahora. Revisa la conexión a internet. Los ejercicios y la pizarra funcionan igual.</p></div>`;return}
+ const w=ws.find(x=>x.id===st.week);
+ if(!w){$('weekBody').innerHTML=`<div class="card empty"><h3>Todavía no hay semanas</h3><p class="mut">El entrenador puede crear la primera con «Nueva semana».</p>${st.coach?'<button class="btn" id="seedBtn">Cargar plan de ejemplo</button>':''}</div>`;return}
+ const m=w.partido||{};
+ $('weekBody').innerHTML=whoCard()+`<div class="hero"><span class="lbl">Semana del ${fmt(w.inicio)}</span><h3>${esc(w.titulo)}</h3><p>${esc(w.objetivo)}</p>
+ <div class="match"><span>Próximo partido</span><b>${esc(m.rival||'Por confirmar')}</b>${m.fecha?`<span>${esc(m.fecha)}</span>`:''}${m.formacion?`<button class="chip" data-goform="${esc(m.formacion)}" style="min-height:36px;color:#111">${esc(m.formacion)}</button>`:''}</div></div>
+ ${(w.sesiones||[]).map((s,si)=>`<div class="sess"><h3>${esc(s.dia)}</h3><p class="foco mut">${esc(s.foco)} · ${(s.ej||[]).reduce((a,id)=>a+(byId(id)?.min||0),0)} min</p>
+ ${rsvpBox(w,si)}${st.coach?`<div class="coachrow"><button class="btn" data-arm="${si}">Armar entrenamiento</button></div>`:''}${asisBtn(w,si)}${s.n?`<p class="mut small" style="margin:0 0 8px">Armado para ${esc(s.n)} jugadores</p>`:''}
+ <div class="grid">${(s.ej||[]).map(byId).filter(Boolean).map((d,i)=>dcard(d,'w'+si+'_'+i)).join('')}</div></div>`).join('')}
+ <div style="margin-top:18px;display:flex;gap:8px"><button class="btn ghost co" id="editWeek">Editar esta semana</button></div>${summary()}`;
+}
+
+/* ---------- Asistencia ---------- */
+const sq=()=>[...st.squad].sort((a,b)=>(+a.dorsal||99)-(+b.dorsal||99)||String(a.nombre).localeCompare(b.nombre));
+const aid=(w,si)=>w+'_'+si;
+function marks(id){return {...(st.att[id]?.marcas||{}),...(st.pend[id]||{})}}
+function counts(id){const m=marks(id),c={P:0,A:0,J:0,N:0};st.squad.forEach(p=>{c[m[p.id]||'N']=(c[m[p.id]||'N']||0)+1});return c}
+function asisBtn(w,si){if(!st.canAsis||!st.coach)return '';const id=aid(w.id,si),c=counts(id),n=st.squad.length;
+ const pct=n?Math.round(c.P/n*100):0;
+ return `<button class="abtn" data-asis="${si}"><span>Asistencia</span><span class="bar"><i style="width:${pct}%"></i></span><b>${n?`${c.P}/${n}`:'Pasar lista'}</b></button>`}
+function summary(){if(!st.canAsis||!st.squad.length)return '';
+ const docs=Object.values(st.att);if(!docs.length)return '';
+ const rows=sq().map(p=>{let P=0,T=0;docs.forEach(d=>{const v=d.marcas?.[p.id];if(v){T++;if(v==='P')P++}});return {p,P,T,pct:T?Math.round(P/T*100):null}});
+ return `<div class="card" style="margin-top:22px"><h3 style="font-size:26px">Asistencia de la temporada</h3><p class="mut small" style="margin:2px 0 10px">${docs.length} entrenamientos con lista pasada</p>
+ ${rows.map(r=>`<div class="srow"><span>${esc(r.p.dorsal?r.p.dorsal+' · ':'')}${esc(r.p.nombre)}</span><span class="bar"><i style="width:${r.pct??0}%;background:${r.pct==null?'transparent':r.pct>=80?'#2f7a3d':r.pct>=60?'#ffb000':'#c8321e'}"></i></span><b>${r.pct==null?'–':r.pct+'%'}</b></div>`).join('')}</div>`}
+let asisCur=null,saveT=null;
+function openAsis(si){const w=st.weeks.find(x=>x.id===st.week);if(!w)return;asisCur={w,si,id:aid(w.id,si)};
+ $('aWeek').textContent='Semana del '+fmt(w.inicio).replace(/&[^;]+;/g,'');$('aTitle').textContent='Asistencia · '+(w.sesiones?.[si]?.dia||'Sesión');
+ $('squad').open=!st.squad.length;renderAsis();$('asis').showModal()}
+function renderAsis(){if(!asisCur)return;const id=asisCur.id,m=marks(id),c=counts(id);
+ $('aCnt').innerHTML=`<span class="cP">${c.P} presentes</span><span class="cA">${c.A} ausentes</span><span class="cJ">${c.J} justificadas</span>${c.N?`<span class="cN">${c.N} sin marcar</span>`:''}`;
+ $('aList').innerHTML=st.squad.length?sq().map(p=>`<div class="prow"><span class="dor">${esc(p.dorsal||'')}</span><span class="nm"><b>${esc(p.nombre)}</b><span>${esc(p.pos||'')}</span></span>
+  <span class="seg" role="group" aria-label="${esc(p.nombre)}">${['P','A','J'].map(v=>`<button data-mk="${esc(p.id)}" data-v="${v}" aria-pressed="${m[p.id]===v}">${v}</button>`).join('')}</span></div>`).join('')
+  :'<p class="mut">Añade a los jugadores de la plantilla para pasar lista.</p>';
+}
+const POS=['Portero','Defensa','Centrocampista','Delantero'];
+let pEdit=null;
+function renderSquad(){const l=sq();
+ $('sqCount').textContent=l.length?l.length+' jugadores':'';
+ $('squadNames').innerHTML=l.map(p=>`<option value="${esc(p.nombre)}">`).join('');
+ if(!st.loaded&&!st.squad.length){$('pList').innerHTML='<p class="mut">Cargando…</p>';return}
+ if(!st.db){$('pList').innerHTML='<div class="card empty"><h3>Plantilla no disponible</h3><p class="mut">No se puede conectar ahora. Revisa la conexión a internet.</p></div>';return}
+ if(!l.length){$('pList').innerHTML='<div class="card empty"><h3>Aún no hay jugadores</h3><p class="mut">Añade el primero con su nombre y dorsal.</p></div>';return}
+ const groups=[...POS,''].map(g=>[g,l.filter(p=>g?p.pos===g:!POS.includes(p.pos))]).filter(([,x])=>x.length);
+ $('pList').innerHTML=groups.map(([g,x])=>`<h3 style="font-size:22px;margin:16px 0 4px">${esc(g||'Otros')} <span class="mut" style="font-family:Inter,sans-serif;font-size:14px">${x.length}</span></h3><div class="card" style="padding:4px 14px">`+x.map(p=>`<div class="prow"><span class="dor">${esc(p.dorsal||'–')}</span><span class="nm"><b>${esc(p.nombre)}</b></span><span><button class="rmp co" style="color:var(--ink)" data-edp="${esc(p.id)}">Editar</button><button class="rmp co" data-rmp="${esc(p.id)}">Quitar</button></span></div>`).join('')+'</div>').join('');
+}
+function resetPForm(){pEdit=null;$('pNm').value='';$('pDor').value='';$('pPos').value='Centrocampista';$('pfTitle').textContent='Añadir jugador';$('pSave').textContent='Añadir';$('pCancel').hidden=true;$('pWarn').textContent=''}
+function dorWarn(){const d=$('pDor').value.trim();const o=d&&st.squad.find(p=>String(p.dorsal)===d&&p.id!==pEdit);$('pWarn').textContent=o?`Ojo: el ${d} ya lo lleva ${o.nombre}.`:''}
+function mark(pid,v){const id=asisCur.id;const cur=marks(id)[pid];st.pend[id]={...(st.pend[id]||{}),[pid]:cur===v?null:v};renderAsis();renderWeeks();
+ clearTimeout(saveT);saveT=setTimeout(flush,700)}
+async function flush(){if(!asisCur||!st.db)return;const {id,w,si}=asisCur;const m=marks(id);for(const k in m)if(!m[k])delete m[k];
+ const pend=st.pend[id];try{await st.db.doc('asistencia/'+id).set({week:w.id,ses:si,dia:w.sesiones?.[si]?.dia||'',marcas:m});if(st.pend[id]===pend)delete st.pend[id]}
+ catch{toast('No se pudo guardar la asistencia: solo el entrenador puede hacerlo')}}
+
+/* ---------- Inscripciones de jugadores ---------- */
+const pName=id=>st.squad.find(p=>p.id===id);
+function whoCard(){if(!st.me||!st.squad.length)return '';const p=pName(st.mine?.jugador);
+ if(p)return `<p class="mut small" style="margin:0 0 10px">Te apuntas como <b style="color:var(--ink)">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</b> · <button class="rmp" style="color:var(--acc);min-height:32px;padding:0" data-unwho="1">No soy yo</button></p>`;
+ return `<div class="card" style="margin-bottom:12px;border:2px solid var(--acc)"><h3 style="font-size:24px">¿Quién eres?</h3><p class="mut small" style="margin:2px 0 8px">Elige tu nombre una vez para apuntarte a los entrenamientos.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="whoSel" style="flex:1 1 200px"><option value="">Elige tu nombre…</option>${sq().map(p=>`<option value="${esc(p.id)}">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</option>`).join('')}</select><button class="btn" data-setwho="1">Soy yo</button></div></div>`}
+function goers(key){const r={si:[],no:[]};st.apuntes.forEach(a=>{const v=a.ses?.[key];const p=pName(a.jugador);if(p&&(v==='si'||v==='no'))r[v].push(p)});return r}
+function rsvpBox(w,si){if(!st.me)return '';const key=aid(w.id,si),g=goers(key),mine=st.mine?.ses?.[key];const linked=!!pName(st.mine?.jugador);
+ return `<div class="rsvp"><div class="top"><b>${g.si.length} van${g.no.length?` · ${g.no.length} no van`:''}</b>${linked?`<span class="yn"><button data-rsvp="${si}" data-v="si" aria-pressed="${mine==='si'}">Voy</button><button data-rsvp="${si}" data-v="no" aria-pressed="${mine==='no'}">No voy</button></span>`:'<span class="mut small">Elige quién eres arriba para apuntarte</span>'}</div>
+ ${g.si.length?`<p class="who"><b>Van:</b> ${g.si.map(p=>esc(p.nombre)).join(', ')}</p>`:''}${g.no.length?`<p class="who"><b>No van:</b> ${g.no.map(p=>esc(p.nombre)).join(', ')}</p>`:''}</div>`}
+async function saveMine(next){if(!st.db||!st.me)return;const prev=st.mine;st.mine=next;renderWeeks();
+ try{await st.db.doc('apuntes/'+st.me).set(next)}catch{st.mine=prev;renderWeeks();toast('No se pudo guardar. Revisa la conexión.')}}
+
+/* ---------- Armar entrenamiento ---------- */
+const REL={'Posesión':['Salida de balón','Presión'],'Salida de balón':['Posesión','Presión'],'Presión':['Transiciones','Posesión'],'Transiciones':['Finalización','Presión'],'Finalización':['Transiciones','Balón parado'],'Defensa':['Presión','Balón parado'],'Balón parado':['Finalización','Defensa']};
+const MAINC=Object.keys(REL);
+let armCur=null;
+function guessFoco(w,s){const t=((s?.foco||'')+' '+(w.titulo||'')+' '+(w.objetivo||'')).toLowerCase();return MAINC.find(c=>t.includes(c.toLowerCase().split(' ')[0]))||'Posesión'}
+function slotsFor(dur,foco,fis){const r=REL[foco],sl=[['Calentamiento',[ 'Calentamiento']],['Principal',[foco]]];
+ if(dur>=75)sl.push(['Principal',[foco]]);sl.push(['Complemento',r]);if(dur>=90)sl.push(['Finalización',foco==='Finalización'?['Balón parado','Transiciones']:['Finalización']]);
+ if(fis)sl.push(['Físico',['Físico']]);sl.push(['Partido',['Juego real']]);return sl}
+function pickFor(cats,n,used){let c=D.filter(d=>cats.includes(d.cat)&&!used.includes(d.id)&&d.jmin<=n&&n<=d.jmax);
+ if(!c.length)c=D.filter(d=>cats.includes(d.cat)&&!used.includes(d.id)&&d.jmin<=n);
+ if(!c.length)c=D.filter(d=>cats.includes(d.cat)&&!used.includes(d.id));return c[Math.floor(Math.random()*c.length)]?.id}
+function teams(d,n){if(d.cat!=='Juego real'&&!/contra/.test(d.n))return '';if(d.cat!=='Juego real')return '';const gk=n>=12?2:0,f=n-gk,h=Math.floor(f/2);return ` · ${h} contra ${h}${f%2?' + 1 comodín':''}${gk?' + porteros':''}`}
+function openArm(si){const w=st.weeks.find(x=>x.id===st.week);if(!w)return;const s=w.sesiones?.[si]||{};const key=aid(w.id,si),g=goers(key);
+ armCur={w,si,plan:[],slots:[]};$('mWeek').textContent=(s.dia||'Sesión')+' · semana del '+fmt(w.inicio);
+ $('mN').value=g.si.length||s.n||st.squad.length||14;$('mInfo').textContent=g.si.length?`${g.si.length} jugadores apuntados.`:'Nadie se ha apuntado todavía: pon cuántos esperas.';
+ $('mFoco').innerHTML=MAINC.map(c=>`<option>${c}</option>`).join('');$('mFoco').value=guessFoco(w,s);$('mPlan').innerHTML='';
+ if(s.ej?.length){armCur.plan=[...s.ej];armCur.slots=s.ej.map(id=>[byId(id)?.cat||'',[byId(id)?.cat||'']]);drawPlan(true)}
+ $('arm').showModal()}
+function generate(){const n=Math.max(1,+$('mN').value||1),sl=slotsFor(+$('mDur').value,$('mFoco').value,$('mFis').checked),used=[];
+ armCur.slots=sl;armCur.plan=sl.map(([,c])=>{const id=pickFor(c,n,used);if(id)used.push(id);return id||null});drawPlan(false)}
+function drawPlan(existing){const n=+$('mN').value||0,P=armCur.plan;const tot=P.reduce((a,id)=>a+(byId(id)?.min||0),0);
+ $('mPlan').innerHTML=`<h4 style="margin:16px 0 0">${existing?'Plan actual de esta sesión':'Propuesta para '+n+' jugadores'}</h4><div class="plan">${P.map((id,i)=>{const d=byId(id);if(!d)return `<div class="slot"><span class="mut">Sin ejercicio para ${esc(armCur.slots[i]?.[0])}</span></div>`;
+  const fit=n>=d.jmin&&n<=d.jmax;return `<div class="slot"><button class="rmp" style="text-align:left;color:var(--ink);padding:0" data-drill="${d.id}"><span class="tag">${esc(armCur.slots[i]?.[0]||d.cat)} · ${d.min} min</span><b>${esc(d.n)}</b><span class="meta">${d.jmin}–${d.jmax} jugadores${teams(d,n)}${fit?'':' · adaptar al número'}</span></button><button class="btn ghost" style="min-height:40px;padding:6px 12px" data-swap="${i}">Cambiar</button></div>`}).join('')}</div>
+ <p class="tot">Total: ${tot} min</p><button class="btn dark" id="mSave">Guardar en la sesión</button>`}
+async function saveArm(){if(!armCur)return;const {w,si}=armCur;const ws=structuredClone(st.weeks.find(x=>x.id===w.id));if(!ws)return;const id=ws.id;delete ws.id;
+ ws.sesiones=ws.sesiones||[];ws.sesiones[si]={...(ws.sesiones[si]||{dia:'Sesión',foco:''}),ej:armCur.plan.filter(Boolean),n:+$('mN').value||null};
+ if(!ws.sesiones[si].foco)ws.sesiones[si].foco=$('mFoco').value;
+ ws.actualizado=Date.now();ws.cambio=`Entrenamiento del ${ws.sesiones[si].dia||'día'} listo para ${(+$('mN').value||0)===1?'1 jugador':(+$('mN').value||'el grupo')+' jugadores'}`;
+ if(await save('weeks/'+id,ws)){$('arm').close();toast('Entrenamiento armado')}}
+
+/* ---------- Avisos de novedades ---------- */
+const APPV='2026-12-21c',APPNEWS='La app se ha actualizado: ahora te avisa cuando el entrenador cambia algo.';
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let newsWeek=null,newsKind=null;
+function showNews(kind,txt,week){newsKind=kind;newsWeek=week;$('newsTxt').innerHTML=`<b>${kind==='app'?'App actualizada':'Novedad del entrenador'}</b>${esc(txt)}`;$('newsGo').textContent=kind==='app'?'Entendido':'Ver';$('news').hidden=false;
+ document.querySelector('nav.tabs a[href="#semana"]').classList.toggle('dot',kind==='plan')}
+function hideNews(){$('news').hidden=true;document.querySelector('nav.tabs a[href="#semana"]').classList.remove('dot')}
+function checkNews(){if(st.coach){ls.set('ct_seen',String(Date.now()));return}
+ const seen=+(ls.get('ct_seen')||0);const w=[...st.weeks].filter(x=>+x.actualizado>seen).sort((a,b)=>b.actualizado-a.actualizado)[0];
+ if(!seen&&!ls.get('ct_appv')){ls.set('ct_seen',String(Date.now()));ls.set('ct_appv',APPV);return}
+ if(w){showNews('plan',w.cambio||'Ha cambiado el plan',w.id);return}
+ }
+$('newsGo').onclick=()=>{if(newsKind==='sw'){const w=swReg?.waiting;if(w)w.postMessage('skip');else location.reload();return}if(newsKind==='plan'){ls.set('ct_seen',String(Date.now()));if(newsWeek)st.week=newsWeek;location.hash='semana';route();renderWeeks()}else ls.set('ct_appv',APPV);hideNews();setTimeout(checkNews,50)};
+$('newsX').onclick=()=>{if(newsKind==='sw'){hideNews();return}if(newsKind==='plan')ls.set('ct_seen',String(Date.now()));else ls.set('ct_appv',APPV);hideNews();setTimeout(checkNews,50)};
+const hh=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px'));hh.observe(document.querySelector('header'));
+
+/* ---------- Editor semana ---------- */
+let editId=null,editN=[];
+function sessBox(s,i){return `<div class="sbox" data-s="${i}"><div class="row"><div><label for="sd${i}">Día</label><input id="sd${i}" value="${esc(s.dia)}" placeholder="Martes"></div><div><label for="sf${i}">Foco</label><input id="sf${i}" value="${esc(s.foco)}" placeholder="Presión y posesión"></div></div>
+ <label>Ejercicios</label><div class="picks">${D.map(d=>`<button type="button" class="chip" data-pick="${d.id}" aria-pressed="${(s.ej||[]).includes(d.id)}">${esc(d.n)}</button>`).join('')}</div>
+ <button type="button" class="btn ghost" data-rm="${i}" style="margin-top:8px;min-height:38px;padding:6px 12px">Quitar sesión</button></div>`}
+function readSess(){return [...document.querySelectorAll('#sessBoxes .sbox')].map(b=>{const i=b.dataset.s;return{dia:$('sd'+i).value.trim(),foco:$('sf'+i).value.trim(),n:editN[i]??null,ej:[...b.querySelectorAll('[data-pick][aria-pressed=true]')].map(x=>x.dataset.pick)}})}
+function drawSess(list){$('sessBoxes').innerHTML=list.map(sessBox).join('')}
+function openEditor(w){
+ editId=w?w.id:null;$('eTitle').textContent=w?'Editar semana':'Nueva semana';$('delWeek').hidden=!w;
+ const nextMon=()=>{const t=new Date();t.setDate(t.getDate()+((8-t.getDay())%7||7));return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+ $('wMsg').value='';$('wStart').value=w?.inicio||nextMon();$('wTitle').value=w?.titulo||'';$('wObj').value=w?.objetivo||'';
+ $('wRival').value=w?.partido?.rival||'';$('wDate').value=w?.partido?.fecha||'';$('wForm2').value=w?.partido?.formacion||'4-3-3';
+ editN=(w?.sesiones||[]).map(s=>s.n??null);drawSess(w?.sesiones?.length?w.sesiones:[{dia:'Martes',foco:'',ej:[]},{dia:'Jueves',foco:'',ej:[]}]);
+ $('edit').showModal();
+}
+
+/* ---------- Pizarra ---------- */
+function basePos(){return F[st.form].p.map(([l,x,y])=>[l,x,y])}
+function drawPitch(){
+ const P=st.pos||basePos();const W=68,H=105;
+ let s=`<defs><pattern id="pst" width="68" height="15" patternUnits="userSpaceOnUse"><rect width="68" height="7.5" fill="#2f7a3d"/><rect y="7.5" width="68" height="7.5" fill="#2a6f37"/></pattern></defs>
+ <rect width="68" height="105" fill="url(#pst)"/><g fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".35">
+ <rect x="2" y="2" width="64" height="101"/><line x1="2" y1="52.5" x2="66" y2="52.5"/><circle cx="34" cy="52.5" r="8"/>
+ <rect x="15" y="2" width="38" height="15"/><rect x="24" y="2" width="20" height="5"/><rect x="15" y="88" width="38" height="15"/><rect x="24" y="98" width="20" height="5"/>
+ <path d="M28 17a8 8 0 0 0 12 0M28 88a8 8 0 0 1 12 0"/><rect x="30" y=".6" width="8" height="1.4"/><rect x="30" y="103" width="8" height="1.4"/></g>`;
+ s+=P.map(([l,x,y],i)=>{const cx=x/100*(W-8)+4,cy=y/100*(H-6)+3,isP=l==='POR',nm=st.names[i]||'';
+  return `<g class="tok${st.sel===i?' sel':''}" data-i="${i}" transform="translate(${cx.toFixed(2)} ${cy.toFixed(2)})"><circle r="3.4" fill="${isP?'#2a8cff':'#111'}" stroke="#fff" stroke-width=".5"/><text y="1" font-size="2.3" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">${esc(l)}</text>${nm?`<text y="6.3" font-size="2.4" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" stroke="#111" stroke-width=".6" paint-order="stroke">${esc(nm.slice(0,12))}</text>`:''}</g>`}).join('');
+ $('pitch').innerHTML=s;
+}
+function renderForm(){
+ $('formChips').innerHTML=FK.map(k=>`<button class="chip" aria-pressed="${st.form===k}" data-form="${k}">${k}</button>`).join('');
+ const f=F[st.form];$('fTitle').textContent=st.form;$('fIdea').textContent=f.idea;$('fPro').textContent=f.pro;$('fCon').textContent=f.con;
+ $('fDrills').innerHTML=f.ej.map(id=>`<button class="chip" data-drill="${id}">${esc(byId(id).n)}</button>`).join('');
+ $('pName').disabled=st.sel<0;$('pName').value=st.sel>=0?(st.names[st.sel]||''):'';
+ drawPitch();
+}
+function renderLineups(){
+ $('luList').innerHTML=st.lineups.length?st.lineups.map(l=>`<button class="btn ghost" data-lu="${esc(l.id)}"><b>${esc(l.nombre)}</b> <span class="mut small">· ${esc(l.formacion)}</span></button>`).join(''):`<p class="mut small">${st.db?'Aún no hay ninguna.':'Sin conexión.'}</p>`;
+}
+let drag=null;
+$('pitch').addEventListener('pointerdown',e=>{const g=e.target.closest('.tok');if(!g)return;const i=+g.dataset.i;
+ if(!st.pos)st.pos=basePos();st.sel=i;drag={i,moved:false};$('pitch').setPointerCapture(e.pointerId);renderForm()});
+$('pitch').addEventListener('pointermove',e=>{if(!drag)return;const svg=$('pitch'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+ const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ st.pos[drag.i][1]=Math.max(0,Math.min(100,(p.x-4)/60*100));st.pos[drag.i][2]=Math.max(0,Math.min(100,(p.y-3)/99*100));drag.moved=true;drawPitch()});
+const endDrag=()=>{if(drag){drag=null;snap()}};
+$('pitch').addEventListener('pointerup',endDrag);$('pitch').addEventListener('pointercancel',endDrag);
+
+/* ---------- Rutas ---------- */
+const VIEWS=['semana','ejercicios','plantilla','tacticas'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'semana';
+ VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
+ scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.drill){openDrill(t.dataset.drill);return}
+ if(t.dataset.cat){st.cat=t.dataset.cat;renderDrills();snap();return}
+ if(t.dataset.week){st.week=t.dataset.week;renderWeeks();snap();return}
+ if(t.dataset.form){st.form=t.dataset.form;st.pos=null;st.sel=-1;renderForm();snap();return}
+ if(t.dataset.goform&&F[t.dataset.goform]){st.form=t.dataset.goform;st.pos=null;st.sel=-1;renderForm();location.hash='tacticas';return}
+ if(t.dataset.pick){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');return}
+ if(t.dataset.rm){const l=readSess();l.splice(+t.dataset.rm,1);drawSess(l);return}
+ if(t.dataset.lu){const l=st.lineups.find(x=>x.id===t.dataset.lu);if(!l||!F[l.formacion])return;st.form=l.formacion;
+  st.pos=(l.pos||[]).map(p=>[String(p[0]),+p[1]||0,+p[2]||0]);if(st.pos.length!==11)st.pos=null;st.names={...(l.nombres||{})};st.sel=-1;$('luName').value=l.nombre||'';renderForm();snap();return}
+ if(t.dataset.rsvp){if(!st.mine?.jugador)return;const w=st.week,key=aid(w,+t.dataset.rsvp),ses={...(st.mine.ses||{})};ses[key]=ses[key]===t.dataset.v?null:t.dataset.v;if(!ses[key])delete ses[key];saveMine({...st.mine,ses});return}
+ if(t.dataset.setwho){const v=$('whoSel')?.value;if(!v){toast('Elige tu nombre en la lista');return}saveMine({jugador:v,ses:st.mine?.ses||{}});return}
+ if(t.dataset.unwho){saveMine({jugador:'',ses:st.mine?.ses||{}});return}
+ if(t.dataset.arm){openArm(+t.dataset.arm);return}
+ if(t.dataset.swap){const i=+t.dataset.swap,n=+$('mN').value||1,cats=armCur.slots[i]?.[1]||[byId(armCur.plan[i])?.cat];const id=pickFor(cats,n,armCur.plan.filter(Boolean));if(id){armCur.plan[i]=id;drawPlan(false)}else toast('No hay otro ejercicio de ese tipo');return}
+ if(t.id==='mGen'){generate();return}
+ if(t.id==='mSave'){saveArm();return}
+ if(t.id==='copyGo'){if(!asisCur)return;const g=goers(asisCur.id);st.pend[asisCur.id]={...(st.pend[asisCur.id]||{}),...Object.fromEntries(g.si.map(p=>[p.id,'P'])),...Object.fromEntries(g.no.map(p=>[p.id,'A']))};renderAsis();renderWeeks();clearTimeout(saveT);saveT=setTimeout(flush,300);return}
+ if(t.dataset.asis){openAsis(+t.dataset.asis);return}
+ if(t.dataset.mk){mark(t.dataset.mk,t.dataset.v);return}
+ if(t.dataset.edp){const p=st.squad.find(x=>x.id===t.dataset.edp);if(!p)return;pEdit=p.id;$('pNm').value=p.nombre||'';$('pDor').value=p.dorsal||'';$('pPos').value=POS.includes(p.pos)?p.pos:'Centrocampista';
+  $('pfTitle').textContent='Editar jugador';$('pSave').textContent='Guardar';$('pCancel').hidden=false;dorWarn();scrollTo({top:0});$('pNm').focus();return}
+ if(t.dataset.rmp){if(t.dataset.sure){st.db?.doc('plantilla/'+t.dataset.rmp).delete().catch(()=>toast('Solo el entrenador puede quitar jugadores'))}else{t.dataset.sure=1;t.textContent='¿Seguro?'}return}
+ if(t.id==='allP'){if(!asisCur)return;st.pend[asisCur.id]={...(st.pend[asisCur.id]||{}),...Object.fromEntries(st.squad.map(p=>[p.id,'P']))};renderAsis();renderWeeks();clearTimeout(saveT);saveT=setTimeout(flush,300);return}
+ if(t.id==='seedBtn'){seedWeeks();return}
+ if(t.id==='editWeek'){openEditor(st.weeks.find(w=>w.id===st.week));return}
+});
+$('newWeek').onclick=()=>openEditor(null);
+$('dClose').onclick=()=>$('dlg').close();$('aClose').onclick=()=>$('asis').close();$('mClose').onclick=()=>$('arm').close();$('iClose').onclick=()=>$('inst').close();
+$('instBtn').onclick=()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+ $('istIos').hidden=and;$('istAnd').hidden=ios;$('inst').showModal()};
+$('asis').addEventListener('close',()=>{clearTimeout(saveT);flush();asisCur=null});
+$('pForm').addEventListener('submit',async e=>{e.preventDefault();const nombre=$('pNm').value.trim();if(!nombre)return;
+ const id=pEdit||nombre.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'-'+Math.random().toString(36).slice(2,6);
+ const was=!!pEdit;if(await save('plantilla/'+id,{nombre,dorsal:$('pDor').value.trim(),pos:$('pPos').value})){toast(was?'Jugador actualizado':nombre+' añadido');resetPForm();$('pNm').focus()}});
+$('pDor').addEventListener('input',dorWarn);$('pCancel').onclick=resetPForm;
+$('goSquad').onclick=()=>$('asis').close();$('eClose').onclick=()=>$('edit').close();
+$('addSess').onclick=()=>{const l=readSess();l.push({dia:'',foco:'',ej:[]});drawSess(l)};
+$('q').addEventListener('input',e=>{st.q=e.target.value;renderDrills()});
+$('pName').addEventListener('input',e=>{if(st.sel<0)return;st.names[st.sel]=e.target.value;drawPitch();snap()});
+$('resetLu').onclick=()=>{st.pos=null;st.names={};st.sel=-1;$('luName').value='';renderForm();snap()};
+$('wForm2').innerHTML=FK.map(k=>`<option>${k}</option>`).join('');
+
+async function save(path,data){if(!st.db){toast('Sin conexión');return false}
+ try{await st.db.doc(path).set(data);return true}catch(err){toast('No se pudo guardar: solo el entrenador puede hacerlo');return false}}
+$('wForm').addEventListener('submit',async e=>{e.preventDefault();
+ const inicio=$('wStart').value;if(!inicio)return;
+ const msg=$('wMsg').value.trim();
+ const w={actualizado:Date.now(),cambio:msg||(editId?'Ha cambiado el plan de la semana del '+fmt(inicio):'Nueva semana: '+($('wTitle').value.trim()||fmt(inicio))),inicio,titulo:$('wTitle').value.trim(),objetivo:$('wObj').value.trim(),partido:{rival:$('wRival').value.trim(),fecha:$('wDate').value.trim(),formacion:$('wForm2').value},sesiones:readSess().filter(s=>s.dia||s.ej.length)};
+ if(editId&&editId!==inicio){try{await st.db?.doc('weeks/'+editId).delete()}catch{}}
+ if(await save('weeks/'+inicio,w)){st.week=inicio;$('edit').close();toast('Semana guardada')}});
+$('delWeek').onclick=async()=>{if(!editId||!st.db)return;try{await st.db.doc('weeks/'+editId).delete();$('edit').close();st.week=null;toast('Semana borrada')}catch{toast('Solo el entrenador puede borrar')}};
+$('saveLu').onclick=async()=>{const nombre=$('luName').value.trim()||('Alineación '+st.form);
+ const id=nombre.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'alineacion';
+ if(await save('alineaciones/'+id,{nombre,formacion:st.form,pos:(st.pos||basePos()).map(p=>[p[0],Math.round(p[1]),Math.round(p[2])]),nombres:st.names}))toast('Alineación guardada')};
+
+/* ---------- Estado recordado entre recargas ---------- */
+function snap(){}
+const hot=null;
+function start(d){d=d||{};if(d.cat)st.cat=d.cat;if(d.form&&F[d.form])st.form=d.form;if(Array.isArray(d.pos)&&d.pos.length===11)st.pos=d.pos;if(d.names)st.names=d.names;if(d.week)st.week=d.week;
+ route();renderDrills();renderForm();renderWeeks();renderLineups();renderSquad();connect()}
+hot?.snapshot?.(()=>({cat:st.cat,form:st.form,pos:st.pos,names:st.names,week:st.week}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+
+/* ---------- Base de datos compartida ---------- */
+const SEED=[
+{id:'2026-12-21',inicio:'2026-12-21',titulo:'Volver con ritmo',objetivo:'Semana de Navidad: recuperar sensaciones con balón, intensidad en el rondo y una sesión física corta. Asentar el 4-3-3 como formación base.',partido:{rival:'Sin partido (parón de Navidad)',fecha:'',formacion:'4-3-3'},sesiones:[{dia:'Martes',foco:'Balón y posesión',ej:['triangulo','rondo42','posesion663','partido2t']},{dia:'Miércoles',foco:'Físico y presión tras pérdida',ej:['rondo42','rsa','presion5']}]},
+{id:'2027-01-04',inicio:'2027-01-04',titulo:'Presión alta',objetivo:'Robar el balón en campo rival: presión tras pérdida en menos de 5 segundos y presión orientada a la salida del rival.',partido:{rival:'Por confirmar',fecha:'',formacion:'4-3-3'},sesiones:[{dia:'Martes',foco:'Presión tras pérdida',ej:['rondo42','presion5','oleadas32','partido2t']},{dia:'Jueves',foco:'Presión alta y finalización',ej:['triangulo','presion-alta','centros','partido2t']}]}];
+var fb=null;
+function askCode(fs,uid){return new Promise(res=>{$('login').hidden=false;setTimeout(()=>$('code').focus(),50);
+ $('loginForm').onsubmit=async e=>{e.preventDefault();const code=$('code').value.trim().toUpperCase();if(!code)return;$('loginBtn').disabled=true;$('loginErr').textContent='';
+  for(const role of ['coach','player']){try{await fs.doc('members/'+uid).set({role,code,at:Date.now()});$('login').hidden=true;$('loginBtn').disabled=false;res(role);return}catch(err){if(err?.code==='unavailable'){$('loginErr').textContent='Sin conexión. Inténtalo de nuevo.';$('loginBtn').disabled=false;return}}}
+  $('loginErr').textContent='Código incorrecto. Pídeselo al entrenador.';$('loginBtn').disabled=false}})}
+async function connect(){
+ const timer=setTimeout(()=>{if(!st.loaded){st.loaded=true;renderWeeks()}},12000);
+ const cfg=window.FIREBASE_CONFIG;
+ if(!window.firebase||!cfg?.apiKey){clearTimeout(timer);st.loaded=true;renderWeeks();renderLineups();renderSquad();if(!cfg?.apiKey)toast('Falta configurar Firebase (firebase-config.js)');return}
+ try{fb=firebase.initializeApp(cfg)}catch{fb=firebase.app()}
+ const auth=firebase.auth(),fs=firebase.firestore();
+ if(window.FIREBASE_EMULATOR){auth.useEmulator('http://127.0.0.1:9099');fs.useEmulator('127.0.0.1',8080)}
+ try{await fs.enablePersistence({synchronizeTabs:true})}catch{}
+ let u=auth.currentUser||await new Promise(r=>{const off=auth.onAuthStateChanged(x=>{off();r(x)})});
+ if(!u){try{u=(await auth.signInAnonymously()).user}catch{clearTimeout(timer);st.loaded=true;renderWeeks();renderSquad();toast('No se puede conectar. Revisa internet.');return}}
+ let role=null;
+ try{const m=await fs.doc('members/'+u.uid).get();if(m.exists)role=m.data().role}catch{}
+ if(!role){clearTimeout(timer);role=await askCode(fs,u.uid)}
+ const db=fs;st.db=db;st.me=u.uid;st.coach=role==='coach';st.roleKnown=true;document.body.classList.toggle('coach',st.coach);
+ db.collection('weeks').onSnapshot(qs=>{clearTimeout(timer);
+  st.weeks=qs.docs.map(d=>({id:d.id,...d.data()})).filter(w=>typeof w.inicio==='string').sort((a,b)=>a.inicio<b.inicio?-1:1);
+  if(!st.weeks.find(w=>w.id===st.week))st.week=pickWeek();st.loaded=true;renderWeeks();checkNews()},
+  ()=>{clearTimeout(timer);st.loaded=true;renderWeeks()});
+ db.doc('apuntes/'+st.me).onSnapshot(sn=>{if(!sn.metadata?.fromCache||sn.exists)st.mine=sn.exists?{...sn.data()}:{jugador:'',ses:{}};renderWeeks()},()=>{});
+ db.collection('apuntes').onSnapshot(qs=>{st.apuntes=qs.docs.map(d=>d.data());renderWeeks()},()=>{});
+ db.collection('plantilla').onSnapshot(qs=>{st.squad=qs.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.nombre);renderWeeks();renderAsis();renderSquad()},()=>{renderSquad()});
+ if(st.coach)db.collection('asistencia').onSnapshot(qs=>{st.canAsis=true;st.att=Object.fromEntries(qs.docs.map(d=>[d.id,d.data()]));renderWeeks();renderAsis()},()=>{st.canAsis=false;renderWeeks()});
+ db.collection('alineaciones').onSnapshot(qs=>{st.lineups=qs.docs.map(d=>({id:d.id,...d.data()}));renderLineups()},()=>{});
+}
+async function seedWeeks(){if(!st.db)return;try{for(const w of SEED){const {id,...d}=w;await st.db.doc('weeks/'+id).set({...d,actualizado:Date.now(),cambio:'Plan inicial cargado'})}toast('Plan de ejemplo cargado')}catch{toast('No se pudo cargar')}}
+
+/* ---------- Instalar, invitar y actualizar ---------- */
+const BASE=location.origin+location.pathname.replace(/index\.html$/,'');
+const gh=location.hostname.endsWith('.github.io')?{o:location.hostname.split('.')[0],r:location.pathname.split('/')[1]}:null;
+const APK=window.APK_URL||(gh?`https://github.com/${gh.o}/${gh.r}/releases/latest/download/ChessDelTuria.apk`:'');
+const isApp=!!window.Capacitor||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(isApp)$('instBtn').textContent='Ajustes';
+$('appUrl').textContent=BASE;$('apkLink').href=APK||'#';if(!APK)$('apkLink').hidden=true;
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('nativeInst').hidden=false});
+$('nativeInst').onclick=async()=>{if(!bip)return;bip.prompt();await bip.userChoice.catch(()=>{});bip=null;$('nativeInst').hidden=true};
+$('logout').onclick=async()=>{try{await firebase.firestore().doc('members/'+st.me).delete()}catch{}try{await firebase.auth().signOut()}catch{}location.reload()};
+$('shareBtn').onclick=async()=>{const txt=`App de entrenamientos del Chess del Turia.\nAndroid (descarga): ${APK||BASE}\niPhone: abre ${BASE} en Safari y toca Compartir → Añadir a pantalla de inicio.\nEl código del equipo te lo paso por aquí.`;
+ try{if(navigator.share){await navigator.share({title:'Chess del Turia',text:txt});return}}catch(e){if(e?.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);toast('Invitación copiada: pégala en el grupo')}catch{toast(BASE)}};
+let swReg=null;
+function showUpdate(){newsKind='sw';$('newsTxt').innerHTML='<b>Nueva versión</b>Hay una actualización de la app.';$('newsGo').textContent='Actualizar';$('news').hidden=false}
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ navigator.serviceWorker.register('sw.js').then(reg=>{swReg=reg;
+  const watch=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate()});
+  if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();reg.addEventListener('updatefound',()=>watch(reg.installing));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  setInterval(()=>reg.update().catch(()=>{}),30*60*1000)}).catch(()=>{});
+ let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
+}
+}
+</script>
+</body>
+</html>
