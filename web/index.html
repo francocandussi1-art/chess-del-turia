@@ -120,6 +120,22 @@ textarea{min-height:70px}
 .picks .chip{min-height:38px;padding:6px 12px;font-size:13px}
 .sbox{border:2px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .ist{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px}.ist h3{font-size:22px;margin-bottom:4px}.ist ol{margin:0;padding-left:20px}.ist li{margin:4px 0}
+.ap{background:#111;color:#fff;border-radius:16px;padding:14px;margin:0 0 14px;box-shadow:0 0 0 3px var(--acc)}
+.ap h3{font-size:28px;margin:0 0 8px;color:#fff}
+.apme{background:#1d201d;border-radius:12px;padding:10px;margin:0 0 10px}.apme>b{display:block;margin-bottom:8px}
+.apnames{display:flex;flex-wrap:wrap;gap:6px}.apnames button{min-height:44px;border-radius:10px;border:2px solid #3a3d3a;background:#111;color:#fff;font-weight:700;padding:6px 10px;display:inline-flex;gap:6px;align-items:center}
+.apnames button span{font-family:Anton,Impact,sans-serif;color:var(--acc);font-size:18px}
+.apas{margin:0 0 10px;color:#c9ccc8;font-size:14px}.apas b{color:#fff}
+.apitem{background:#1d201d;border-radius:12px;padding:12px;margin-top:10px}
+.aphead{display:flex;gap:12px;align-items:center}.aphead .when{font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1;color:var(--acc);text-align:center;min-width:64px;flex:none}
+.aphead .when small{display:block;font-family:Inter,sans-serif;font-size:12px;color:#c9ccc8;margin-top:3px}
+.apt{display:flex;flex-direction:column;min-width:0}.apt b{font-size:18px;line-height:1.2}.apt .small{color:#c9ccc8}.apt .tag{color:var(--acc)}
+.apyn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.apyn button{min-height:56px;border-radius:12px;border:2px solid #4a4e4a;background:#111;color:#fff;font-size:18px;font-weight:800}
+.apyn button[data-v=si][aria-pressed=true]{background:#2f9a4a;border-color:#2f9a4a}
+.apyn button[data-v=no][aria-pressed=true]{background:#c8321e;border-color:#c8321e}
+.apwho{margin-top:10px;font-size:14px;color:#c9ccc8}.apwho summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px}.apwho b{color:#fff}.apwho p{margin:4px 0}
+.apx{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ap .calb{background:#111;color:#fff;border-color:#3a3d3a}
 .next{display:flex;align-items:center;gap:12px;background:#111;color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 12px}
 .next .when{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1;color:var(--acc);flex:none;text-align:center;min-width:64px}
 .next .when small{display:block;font-family:Inter,sans-serif;font-size:12px;color:#c9ccc8;margin-top:3px}
@@ -214,6 +230,7 @@ body:not(.admin) .ad{display:none!important}
 <div class="news" id="news" hidden role="status"><p id="newsTxt"></p><button class="btn" id="newsGo">Ver</button><button class="x" id="newsX" aria-label="Cerrar aviso">✕</button></div>
 <main>
 <section id="v-semana">
+ <div id="apBox"></div>
  <div class="h2row"><h2>Plan semanal</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="calb" id="calAllS">Añadir al calendario</button><button class="btn ghost co" id="newWeek">Nueva semana</button></span></div>
  <div class="chips" id="weekChips" aria-label="Semanas"></div>
  <div id="weekBody"><p class="mut">Cargando el plan…</p></div>
@@ -481,15 +498,17 @@ function todayISO(){const t=new Date();return `${t.getFullYear()}-${String(t.get
 function fmt(iso){const [y,m,d]=String(iso).split('-').map(Number);if(!y)return esc(iso);return new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}
 function pickWeek(){const t=todayISO();const ws=st.weeks;if(!ws.length)return null;
  const cur=[...ws].reverse().find(w=>w.inicio<=t);return (cur||ws[0]).id}
-function renderWeeks(){
+function renderWeeks(){const f=document.activeElement?.id==='apName';_rw();if(f){const i=$('apName');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
+function _rw(){
  const ws=st.weeks;
  $('weekChips').innerHTML=ws.map(w=>`<button class="chip" aria-pressed="${w.id===st.week}" data-week="${esc(w.id)}">${fmt(w.inicio)}</button>`).join('');
  if(!st.loaded)return;renderMatches();
  if(!st.db){$('weekBody').innerHTML=`<div class="card empty"><h3>Plan no disponible</h3><p class="mut">${esc(st.err||'No se puede conectar ahora. Revisa la conexión a internet.')} Los ejercicios y la pizarra funcionan igual.</p></div>`;return}
  const w=ws.find(x=>x.id===st.week);
- if(!w){$('weekBody').innerHTML=nextCard()+`<div class="card empty"><h3>Todavía no hay semanas</h3><p class="mut">El entrenador puede crear la primera con «Nueva semana».</p>${st.coach?'<button class="btn" id="seedBtn">Cargar plan de ejemplo</button>':''}</div>`;return}
+ $('apBox').innerHTML=apCard();
+ if(!w){$('weekBody').innerHTML=`<div class="card empty"><h3>Todavía no hay semanas</h3><p class="mut">El entrenador puede crear la primera con «Nueva semana».</p>${st.coach?'<button class="btn" id="seedBtn">Cargar plan de ejemplo</button>':''}</div>`;return}
  const nm=nextMatch(w);const m=nm?{rival:(nm.local==='0'?'en ':'vs ')+nm.rival,fecha:fmtLong(nm.fecha)+' · '+nm.hora,formacion:nm.formacion||w.partido?.formacion}:(w.partido||{});
- $('weekBody').innerHTML=nextCard()+whoCard()+`<div class="hero"><span class="lbl">Semana del ${fmt(w.inicio)}</span><h3>${esc(w.titulo)}</h3><p>${esc(w.objetivo)}</p>
+ $('weekBody').innerHTML=`<div class="hero"><span class="lbl">Semana del ${fmt(w.inicio)}</span><h3>${esc(w.titulo)}</h3><p>${esc(w.objetivo)}</p>
  <div class="match"><span>Próximo partido</span><b>${esc(m.rival||'Por confirmar')}</b>${m.fecha?`<span>${esc(m.fecha)}</span>`:''}${m.formacion?`<button class="chip" data-goform="${esc(m.formacion)}" style="min-height:36px;color:#111">${esc(m.formacion)}</button>`:''}</div></div>
  ${(w.sesiones||[]).map((s,si)=>`<div class="sess"><div class="shead"><h3>${esc(sesLabel(s))}</h3>${s.hora?`<b style="font-size:20px">${esc(s.hora)}</b>`:''}</div>
  <div class="meta2"><span>${esc(s.foco||'Entrenamiento')} · ${sesMin(s)} min</span>${s.lugar?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lugar)}" target="_blank" rel="noopener">${esc(s.lugar)}</a>`:''}${s.fecha&&s.hora?`<button class="calb" data-calS="${si}">Calendario</button>`:''}</div>
@@ -557,6 +576,26 @@ function rel(t){const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(
 function events(){const ev=[];for(const w of st.weeks)(w.sesiones||[]).forEach((s,si)=>{const t=at(s.fecha,s.hora);if(t)ev.push({k:'s',key:aid(w.id,si),w:w.id,si,t,dur:Math.max(60,sesMin(s)||90),title:'Entrenamiento Ches del Turia',lugar:s.lugar||'',desc:(s.foco||'Entrenamiento')+(s.ej?.length?' · '+s.ej.map(id=>byId(id)?.n).filter(Boolean).join(', '):''),alarms:[120]})});
  for(const m of st.matches){const t=at(m.fecha,m.hora);if(t)ev.push({k:'m',key:'p_'+m.id,id:m.id,t,dur:105,title:(m.local==='0'?m.rival+' - Ches del Turia':'Ches del Turia - '+m.rival)+' ('+(m.tipo||'Partido')+')',lugar:m.lugar||'',desc:(m.cita?'Llegada a las '+m.cita+'. ':'')+(m.nota||''),alarms:[1440,180]})}
  return ev.sort((a,b)=>a.t-b.t)}
+function apCard(){if(!st.me)return '';
+ const now=Date.now(),me=st.mine?.jugador,staff=me==='-staff',p=myP();
+ const se=events().filter(e=>e.k==='s'&&+e.t>now-90*60e3)[0];
+ const mm=[...st.matches].map(m=>({m,t:at(m.fecha,m.hora)||(pd(m.fecha)&&new Date(pd(m.fecha).getTime()+20*36e5))})).filter(x=>x.t&&+x.t>now-2*36e5).sort((a,b)=>a.t-b.t)[0];
+ const item=(kind,key,t,title,sub,lugar,extra)=>{const g=goers(key),mine=st.mine?.ses?.[key],[a,b]=rel(t),hasH=kind==='s'||!!mm?.m.hora;
+  const yes=kind==='s'?'Voy':'Puedo',no=kind==='s'?'No voy':'No puedo';
+  return `<div class="apitem"><div class="aphead"><div class="when">${esc(a)}<small>${esc(b)}</small></div><div class="apt"><span class="tag">${esc(sub)}</span><b>${esc(title)}</b><span class="small">${esc(fmtLong(iso(t)))}${hasH?' · '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):' · hora por confirmar'}${lugar?' · '+esc(lugar):''}</span></div></div>
+  ${!staff?`<div class="apyn"><button data-rsvpk="${esc(key)}" data-v="si" aria-pressed="${mine==='si'}">${mine==='si'?'✓ ':''}${yes}</button><button data-rsvpk="${esc(key)}" data-v="no" aria-pressed="${mine==='no'}">${mine==='no'?'✗ ':''}${no}</button></div>`:''}
+  <details class="apwho"><summary><b>${g.si.length}</b> ${kind==='s'?(g.si.length===1?'va':'van'):(g.si.length===1?'puede':'pueden')}${g.no.length?` · <b>${g.no.length}</b> ${kind==='s'?'no':'no'} ${kind==='s'?(g.no.length===1?'va':'van'):(g.no.length===1?'puede':'pueden')}`:''}${st.squad.length?` · ${Math.max(0,st.squad.length-g.si.length-g.no.length)} sin responder`:''}</summary>
+  ${g.si.length?`<p><b>${kind==='s'?'Van':'Pueden'}:</b> ${g.si.map(x=>esc(x.nombre)).join(', ')}</p>`:''}${g.no.length?`<p><b>${kind==='s'?'No van':'No pueden'}:</b> ${g.no.map(x=>esc(x.nombre)).join(', ')}</p>`:''}</details>
+  <div class="apx">${hasH?`<button class="calb" data-calkey="${esc(key)}">Calendario</button>`:''}${extra||''}</div></div>`};
+ let h='';
+ if(se){const w=st.weeks.find(x=>x.id===se.w),s=w?.sesiones?.[se.si]||{};h+=item('s',se.key,se.t,s.foco||'Entrenamiento','Entrenamiento',s.lugar)}
+ if(mm){const m=mm.m,l=luOf(m);h+=item('m','p_'+m.id,mm.t,(m.local==='0'?m.rival+' – Ches del Turia':'Ches del Turia – '+m.rival),'Partido · '+(m.tipo||'')+' · '+(m.local==='0'?'Fuera':'En casa'),m.lugar,
+  `<a class="calb" href="#partidos" style="text-decoration:none;display:inline-flex;align-items:center">Ver partido</a>${l?`<button class="calb" data-golu="${esc(l.id)}">Alineación</button>`:''}`)}
+ if(!h)return whoCard();
+ let who='';
+ if(!p&&!staff)who=`<div class="apme"><label for="apName"><b>Tu nombre</b></label><input id="apName" autocomplete="name" placeholder="Ej.: Franco" maxlength="40" value="${esc(st.apDraft||'')}"><p class="small" style="margin:6px 0 0;color:#c9ccc8">Escríbelo y toca Voy o No voy. La app lo recuerda.</p>${st.coach?'<button class="rmp" style="color:#fff;margin-top:6px" data-staff="1">No juego, soy del cuerpo técnico</button>':''}</div>`;
+ else if(p)who=`<p class="apas">Te apuntas como <b>${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</b> · <button class="rmp" style="color:var(--acc);min-height:32px;padding:0" data-unwho="1">Cambiar nombre</button></p>`;
+ return `<section class="ap" aria-label="Apúntate"><h3>Apúntate</h3>${who}${h}</section>`}
 function nextCard(){const now=Date.now()-60*60e3;const e=events().find(x=>x.t>now&&st.mine?.ses?.[x.key]!=='no');if(!e)return '';const [a,b]=rel(e.t);
  return `<div class="next"><div class="when">${esc(a)}<small>${esc(b)}</small></div><p><b>${e.k==='m'?esc(e.title.replace(/ \(.*\)$/,'')):'Entrenamiento'}</b>${esc(fmtLong(iso(e.t)))} · ${String(e.t.getHours()).padStart(2,'0')}:${String(e.t.getMinutes()).padStart(2,'0')}${e.lugar?' · '+esc(e.lugar):''}</p><span style="display:flex;flex-direction:column;gap:6px"><button class="btn" data-calkey="${esc(e.key)}">Calendario</button>${(()=>{const l=e.k==='m'&&luOf(st.matches.find(m=>m.id===e.id));return l?`<button class="btn ghost" data-golu="${esc(l.id)}">Alineación</button>`:''})()}</span></div>`}
 const nextMatch=w=>{const a=w.inicio,b=addDays(w.inicio,7);return st.matches.filter(m=>m.fecha>=a&&m.fecha<b).sort((x,y)=>(x.fecha+x.hora)<(y.fecha+y.hora)?-1:1)[0]};
@@ -579,7 +618,7 @@ function calAll(kind){const now=Date.now();const l=events().filter(e=>e.t>now&&(
 
 /* ---------- Partidos ---------- */
 let meId=null,cvCur=null;
-function matchCard(m){const t=at(m.fecha,m.hora),past=t&&+t+2*36e5<Date.now(),key='p_'+m.id,g=goers(key),mine=st.mine?.ses?.[key];const linked=!!pName(st.mine?.jugador);
+function matchCard(m){const t=at(m.fecha,m.hora),past=t&&+t+2*36e5<Date.now(),key='p_'+m.id,g=goers(key),mine=st.mine?.ses?.[key];const linked=!!myP();
  const us='Ches del Turia',them=m.rival||'Rival',home=m.local!=='0',res=m.nos!==''&&m.nos!=null&&m.ellos!==''&&m.ellos!=null;
  const conv=(m.convocados||[]).map(pName).filter(Boolean),c=counts(key),meIn=(m.convocados||[]).includes(st.mine?.jugador);
  return `<div class="mcard"><div class="mtop${past?' past':''}"><span class="tag">${esc(m.tipo||'Partido')} · ${home?'En casa':'Fuera'}</span>
@@ -589,7 +628,7 @@ function matchCard(m){const t=at(m.fecha,m.hora),past=t&&+t+2*36e5<Date.now(),ke
  ${m.nota?`<p style="margin:0 0 10px;font-weight:600">${esc(m.nota)}</p>`:''}
  ${(()=>{const ls=lusOf(m);if(!ls.length)return '';const k=st.luTab?.[m.id],l=ls.find(x=>x.id===k)||ls[0];
   return `<details class="lucard"${past?'':' open'}><summary><b>${ls.length>1?'Tácticas ('+ls.length+')':'Alineación'} · ${esc(l.formacion)}${l.modo?' · '+esc(l.modo):''}</b></summary>${ls.length>1?`<div class="chips" style="margin-top:8px">${ls.map(x=>`<button class="chip" data-lutab="${esc(x.id)}" data-m="${esc(m.id)}" aria-pressed="${x.id===l.id}">${esc(x.nombre)}</button>`).join('')}</div>`:''}${luBlock(l)}<button class="btn ghost" data-golu="${esc(l.id)}" style="margin-top:8px">Ver en la pizarra</button></details>`})()}
- ${!past&&st.me?`<div class="rsvp"><div class="top"><b>${g.si.length} ${g.si.length===1?'disponible':'disponibles'}${g.no.length?` · ${g.no.length} ${g.no.length===1?'no puede':'no pueden'}`:''}</b>${linked?`<span class="yn"><button data-rsvpk="${esc(key)}" data-v="si" aria-pressed="${mine==='si'}">Puedo</button><button data-rsvpk="${esc(key)}" data-v="no" aria-pressed="${mine==='no'}">No puedo</button></span>`:'<span class="mut small">Elige quién eres en Semana</span>'}</div>${st.coach&&g.no.length?`<p class="who"><b>No pueden:</b> ${g.no.map(p=>esc(p.nombre)).join(', ')}</p>`:''}</div>`:''}
+ ${!past&&st.me?`<div class="rsvp"><div class="top"><b>${g.si.length} ${g.si.length===1?'disponible':'disponibles'}${g.no.length?` · ${g.no.length} ${g.no.length===1?'no puede':'no pueden'}`:''}</b>${linked?`<span class="yn"><button data-rsvpk="${esc(key)}" data-v="si" aria-pressed="${mine==='si'}">Puedo</button><button data-rsvpk="${esc(key)}" data-v="no" aria-pressed="${mine==='no'}">No puedo</button></span>`:'<span class="mut small">Escribe tu nombre en Semana</span>'}</div>${st.coach&&g.no.length?`<p class="who"><b>No pueden:</b> ${g.no.map(p=>esc(p.nombre)).join(', ')}</p>`:''}</div>`:''}
  ${conv.length?`<div class="conv"><b>Convocados (${conv.length})${meIn?' · ¡estás convocado!':''}</b><div class="clist">${conv.map(p=>`<span>${esc(p.dorsal?p.dorsal+' ':'')}${esc(p.nombre)}</span>`).join('')}</div></div>`:'<p class="mut small" style="margin:6px 0 0">Convocatoria pendiente.</p>'}
  ${st.coach?`<div class="coachrow" style="margin:12px 0 0"><button class="btn" data-conv="${esc(m.id)}">Convocatoria</button>${st.canAsis?`<button class="btn ghost" data-masis="${esc(m.id)}">Asistencia ${c.P?c.P+'/'+(conv.length||st.squad.length):''}</button>`:''}<button class="btn ghost" data-medit="${esc(m.id)}">Editar${past&&!res?' / resultado':''}</button></div>`:''}
  </div></div>`}
@@ -618,13 +657,20 @@ async function shareConv(){const {m,sel}=cvCur;const l=sq().filter(p=>sel.has(p.
 
 /* ---------- Inscripciones de jugadores ---------- */
 const pName=id=>st.squad.find(p=>p.id===id);
-function whoCard(){if(!st.me||!st.squad.length||st.mine?.jugador==='-staff')return '';const p=pName(st.mine?.jugador);
- if(p)return `<p class="mut small" style="margin:0 0 10px">Te apuntas como <b style="color:var(--ink)">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</b> · <button class="rmp" style="color:var(--acc);min-height:32px;padding:0" data-unwho="1">No soy yo</button></p>`;
- return `<div class="card" style="margin-bottom:12px;border:2px solid var(--acc)"><h3 style="font-size:24px">¿Quién eres?</h3><p class="mut small" style="margin:2px 0 8px">Elige tu nombre una vez para apuntarte a entrenamientos y partidos.</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="whoSel" style="flex:1 1 200px"><option value="">Elige tu nombre…</option>${sq().map(p=>`<option value="${esc(p.id)}">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</option>`).join('')}</select><button class="btn" data-setwho="1">Soy yo</button>${st.coach?'<button class="btn ghost" data-staff="1">No juego, soy del cuerpo técnico</button>':''}</div></div>`}
-function goers(key){const r={si:[],no:[]};st.apuntes.forEach(a=>{const v=a.ses?.[key];const p=pName(a.jugador);if(p&&(v==='si'||v==='no'))r[v].push(p)});return r}
-function rsvpBox(w,si){if(!st.me)return '';const key=aid(w.id,si),g=goers(key),mine=st.mine?.ses?.[key];const linked=!!pName(st.mine?.jugador);
- return `<div class="rsvp"><div class="top"><b>${g.si.length} van${g.no.length?` · ${g.no.length} no van`:''}</b>${linked?`<span class="yn"><button data-rsvp="${si}" data-v="si" aria-pressed="${mine==='si'}">Voy</button><button data-rsvp="${si}" data-v="no" aria-pressed="${mine==='no'}">No voy</button></span>`:'<span class="mut small">Elige quién eres arriba para apuntarte</span>'}</div>
+const nrm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const byName=n=>{n=nrm(n);return n?st.squad.find(x=>nrm(x.nombre)===n||nrm((x.dorsal||'')+' '+x.nombre)===n):null};
+const apP=a=>a?(pName(a.jugador)||byName(a.nombre)||(a.nombre?{id:'',nombre:a.nombre,dorsal:''}:null)):null;
+const myP=()=>apP(st.mine);
+function nameToMine(txt){const n=nrm(txt);if(!n)return null;const p=st.squad.find(x=>nrm(x.nombre)===n||nrm((x.dorsal||'')+' '+x.nombre)===n);return p?{jugador:p.id,nombre:p.nombre}:{jugador:'',nombre:txt.trim().slice(0,40)}}
+function rsvpSet(key,v){let base=st.mine||{ses:{}};if(!myP()){const inp=$('apName');const m=nameToMine(inp?.value);if(!m){toast('Primero escribe tu nombre');inp?.focus();return}base={...base,...m}}
+ const ses={...(base.ses||{})};ses[key]=ses[key]===v?null:v;if(!ses[key])delete ses[key];saveMine({...base,ses})}
+function whoCard(){if(!st.me||st.mine?.jugador==='-staff')return '';const p=myP();
+ if(p)return `<p class="mut small" style="margin:0 0 10px">Te apuntas como <b style="color:var(--ink)">${esc(p.dorsal?p.dorsal+' · ':'')}${esc(p.nombre)}</b> · <button class="rmp" style="color:var(--acc);min-height:32px;padding:0" data-unwho="1">Cambiar nombre</button></p>`;
+ return `<div class="card" style="margin-bottom:12px;border:2px solid var(--acc)"><h3 style="font-size:24px">Tu nombre</h3><p class="mut small" style="margin:2px 0 8px">Escríbelo una vez y luego toca Voy o No voy en cada entrenamiento y partido.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="apName" autocomplete="name" maxlength="40" placeholder="Tu nombre" style="flex:1 1 200px" value="${esc(st.apDraft||'')}"><button class="btn" data-setname="1">Guardar</button>${st.coach?'<button class="btn ghost" data-staff="1">No juego, soy del cuerpo técnico</button>':''}</div></div>`}
+function goers(key){const r={si:[],no:[]};st.apuntes.forEach(a=>{const v=a.ses?.[key];const p=apP(a);if(p&&(v==='si'||v==='no'))r[v].push(p)});return r}
+function rsvpBox(w,si){if(!st.me)return '';const key=aid(w.id,si),g=goers(key),mine=st.mine?.ses?.[key];const linked=!!myP();
+ return `<div class="rsvp"><div class="top"><b>${g.si.length} van${g.no.length?` · ${g.no.length} no van`:''}</b>${linked?`<span class="yn"><button data-rsvp="${si}" data-v="si" aria-pressed="${mine==='si'}">Voy</button><button data-rsvp="${si}" data-v="no" aria-pressed="${mine==='no'}">No voy</button></span>`:'<span class="mut small">Escribe tu nombre arriba para apuntarte</span>'}</div>
  ${g.si.length?`<p class="who"><b>Van:</b> ${g.si.map(p=>esc(p.nombre)).join(', ')}</p>`:''}${g.no.length?`<p class="who"><b>No van:</b> ${g.no.map(p=>esc(p.nombre)).join(', ')}</p>`:''}</div>`}
 async function saveMine(next){if(!st.db||!st.me)return;const prev=st.mine;st.mine=next;renderWeeks();
  try{await st.db.doc('apuntes/'+st.me).set(next)}catch{st.mine=prev;renderWeeks();toast('No se pudo guardar. Revisa la conexión.')}}
@@ -763,10 +809,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.lutab){(st.luTab||={})[t.dataset.m]=t.dataset.lutab;renderMatches();return}
  if(t.dataset.golu){if(loadLu(st.lineups.find(x=>x.id===t.dataset.golu))){location.hash='tacticas';scrollTo({top:0})}return}
  if(t.dataset.lu){loadLu(st.lineups.find(x=>x.id===t.dataset.lu));snap();return}
- if(t.dataset.rsvp){if(!st.mine?.jugador)return;const w=st.week,key=aid(w,+t.dataset.rsvp),ses={...(st.mine.ses||{})};ses[key]=ses[key]===t.dataset.v?null:t.dataset.v;if(!ses[key])delete ses[key];saveMine({...st.mine,ses});return}
+ if(t.dataset.rsvp){rsvpSet(aid(st.week,+t.dataset.rsvp),t.dataset.v);return}
+ if(t.dataset.setname){const m=nameToMine($('apName')?.value);if(!m){toast('Escribe tu nombre');return}saveMine({...(st.mine||{}),...m,ses:st.mine?.ses||{}});return}
  if(t.dataset.setwho){const v=$('whoSel')?.value;if(!v){toast('Elige tu nombre en la lista');return}saveMine({jugador:v,ses:st.mine?.ses||{}});return}
- if(t.dataset.staff){saveMine({jugador:'-staff',ses:st.mine?.ses||{}});return}
- if(t.dataset.unwho){saveMine({jugador:'',ses:st.mine?.ses||{}});return}
+ if(t.dataset.staff){saveMine({jugador:'-staff',nombre:'',ses:st.mine?.ses||{}});return}
+ if(t.dataset.unwho){st.apDraft='';saveMine({jugador:'',nombre:'',ses:st.mine?.ses||{}});setTimeout(()=>$('apName')?.focus(),50);return}
  if(t.dataset.arm){openArm(+t.dataset.arm);return}
  if(t.dataset.swap){const i=+t.dataset.swap,n=+$('mN').value||1,cats=armCur.slots[i]?.[1]||[byId(armCur.plan[i])?.cat];const id=pickFor(cats,n,armCur.plan.filter(Boolean));if(id){armCur.plan[i]=id;drawPlan(false)}else toast('No hay otro ejercicio de ese tipo');return}
  if(t.id==='mGen'){generate();return}
@@ -775,7 +822,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.asis){openAsis(+t.dataset.asis);return}
  if(t.dataset.cals!=null){const w=st.weeks.find(x=>x.id===st.week);calForKey(aid(w.id,+t.dataset.cals));return}
  if(t.dataset.calkey){calForKey(t.dataset.calkey);return}
- if(t.dataset.rsvpk){if(!st.mine?.jugador)return;const key=t.dataset.rsvpk,ses={...(st.mine.ses||{})};ses[key]=ses[key]===t.dataset.v?null:t.dataset.v;if(!ses[key])delete ses[key];saveMine({...st.mine,ses});return}
+ if(t.dataset.rsvpk){rsvpSet(t.dataset.rsvpk,t.dataset.v);return}
  if(t.dataset.mf!=null){st.mf=t.dataset.mf;ls.set('ct_mf',st.mf);renderMatches();return}
  if(t.dataset.medit){openMatch(st.matches.find(x=>x.id===t.dataset.medit));return}
  if(t.dataset.conv){openConv(t.dataset.conv);return}
@@ -818,6 +865,7 @@ $('pDor').addEventListener('input',dorWarn);$('pCancel').onclick=resetPForm;
 $('goSquad').onclick=()=>$('asis').close();$('eClose').onclick=()=>$('edit').close();
 $('addSess').onclick=()=>{const l=readSess();l.push({dia:'',foco:'',ej:[]});drawSess(l)};
 $('q').addEventListener('input',e=>{st.q=e.target.value;renderDrills()});
+document.addEventListener('input',e=>{if(e.target.id==='apName')st.apDraft=e.target.value});
 $('pName').addEventListener('input',e=>{if(st.sel<0)return;st.names[st.sel]=e.target.value;drawPitch();snap()});
 $('resetLu').onclick=()=>{st.pos=null;st.names={};st.sel=-1;st.luId=null;$('luName').value='';$('luModo').value='';$('luNota').value='';renderModo();renderForm();snap()};
 $('luModo').innerHTML+=MK.map(k=>`<option>${k}</option>`).join('');$('luModo').onchange=renderModo;
